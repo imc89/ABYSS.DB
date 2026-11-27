@@ -226,11 +226,11 @@
     }
 
     /* ---------- Población ---------- */
-    var orgs = [], groups = [], snow = [], flashes = [], pellets = [];
-    var ZORD = { sipho: 1, medusa: 2, cten: 3, appen: 3.5, salp: 4, tomo: 4.5, flarva: 4.8, chaeto: 5, krill: 6, amphi: 6.5, hetero: 7, ptero: 7.2, ostr: 8, cop: 9, radio: 9.5, foram: 9.6, naup: 10, diat: 11 };
-    var HIT = { cop: 9, naup: 8, krill: 11, chaeto: 11, salp: 10, cten: 10, medusa: 10, ptero: 8, sipho: 12, ostr: 9, radio: 8, foram: 8, appen: 10, amphi: 10, flarva: 11, tomo: 11, hetero: 9, diat: 9 };
+    var orgs = [], groups = [], preyList = [], snow = [], flashes = [], pellets = [];
+    var ZORD = { sipho: 1, medusa: 2, cten: 3, appen: 3.5, salp: 4, tomo: 4.5, flarva: 4.8, chaeto: 5, krill: 6, amphi: 6.5, clio: 6.8, hetero: 7, ptero: 7.2, ostr: 8, zoea: 8.4, cop: 9, radio: 9.5, foram: 9.6, dino: 9.8, naup: 10, cocco: 10.5, diat: 11 };
+    var HIT = { cop: 9, naup: 8, krill: 11, chaeto: 11, salp: 10, cten: 10, medusa: 10, ptero: 8, sipho: 12, ostr: 9, radio: 8, foram: 8, appen: 10, amphi: 10, flarva: 11, tomo: 11, hetero: 9, diat: 9, dino: 8, cocco: 8, zoea: 9, clio: 9 };
     /* Tamaño de la lupa (px por unidad) y desplazamiento vertical */
-    var INFO = { cop: { z: 9, y: 0 }, naup: { z: 24, y: 0 }, krill: { z: 5, y: 0 }, chaeto: { z: 5, y: 0 }, salp: { z: 7, y: 0 }, cten: { z: 8, y: 0 }, medusa: { z: 6.5, y: -8 }, ptero: { z: 12, y: 0 }, sipho: { z: 3.4, y: 0 }, ostr: { z: 12, y: 0 }, radio: { z: 14, y: 0 }, foram: { z: 15, y: 0 }, appen: { z: 8, y: 0 }, amphi: { z: 7, y: 0 }, flarva: { z: 5, y: 0 }, tomo: { z: 5, y: 0 }, hetero: { z: 10, y: 0 }, diat: { z: 9, y: 0 } };
+    var INFO = { cop: { z: 9, y: 0 }, naup: { z: 24, y: 0 }, krill: { z: 5, y: 0 }, chaeto: { z: 5, y: 0 }, salp: { z: 7, y: 0 }, cten: { z: 8, y: 0 }, medusa: { z: 6.5, y: -8 }, ptero: { z: 12, y: 0 }, sipho: { z: 3.4, y: 0 }, ostr: { z: 12, y: 0 }, radio: { z: 14, y: 0 }, foram: { z: 15, y: 0 }, appen: { z: 8, y: 0 }, amphi: { z: 7, y: 0 }, flarva: { z: 5, y: 0 }, tomo: { z: 5, y: 0 }, hetero: { z: 10, y: 0 }, diat: { z: 9, y: 0 }, dino: { z: 14, y: 0 }, cocco: { z: 16, y: 0 }, zoea: { z: 11, y: 0 }, clio: { z: 10, y: 0 } };
 
     function mk(type, dD, dN, x, extra) {
         var o = {
@@ -246,7 +246,7 @@
     }
 
     function populate() {
-        orgs.length = 0; groups.length = 0; snow.length = 0; flashes.length = 0; pellets.length = 0;
+        orgs.length = 0; groups.length = 0; preyList.length = 0; snow.length = 0; flashes.length = 0; pellets.length = 0;
         var k = W < 430 ? 0.62 : 1;
         function n(c) { return Math.max(1, Math.round(c * k)); }
         var i, r, dD, dN, x, g, j;
@@ -303,8 +303,19 @@
         for (i = 0; i < n(4); i++) { dD = rnd(150, 450); mk('tomo', dD, dD - rnd(0, 80), rnd(0, W), { dir: Math.random() < 0.5 ? -1 : 1 }); }
         // heterópodos
         for (i = 0; i < n(6); i++) { dD = rnd(40, 250); mk('hetero', dD, dD * 0.8, rnd(0, W), { mode: 1 }); }
+        // dinoflagelados bioluminiscentes y cocolitóforos
+        for (i = 0; i < n(12); i++) { dD = rnd(10, 110); mk('dino', dD, dD * 0.85, rnd(0, W)); }
+        for (i = 0; i < n(14); i++) { dD = rnd(5, 85); mk('cocco', dD, dD, rnd(0, W)); }
+        // larvas zoea de cangrejo (meroplancton)
+        for (i = 0; i < n(8); i++) { dD = rnd(15, 130); mk('zoea', dD, dD * 0.8, rnd(0, W)); }
+        // ángeles de mar (Clione)
+        for (i = 0; i < n(5); i++) { dD = rnd(25, 220); mk('clio', dD, dD * 0.75, rnd(0, W), { mode: 1 }); }
 
         orgs.sort(function (a, b) { return a.z - b.z; });
+        for (i = 0; i < orgs.length; i++) {
+            var tp = orgs[i].type;
+            if (tp === 'cop' || tp === 'naup' || tp === 'ostr' || tp === 'zoea') preyList.push(orgs[i]);
+        }
 
         // nieve marina
         var top = yOf(0) + 6, bot = yOf(1000);
@@ -323,8 +334,9 @@
     var hov = null, tipFor = null, tipHold = 0, lastNowTxt = '';
     var curNf = 0;
 
+    var sceneRect = null;
     function sceneXY(e) {
-        var r = scene.getBoundingClientRect();
+        var r = sceneRect || (sceneRect = scene.getBoundingClientRect());
         return [e.clientX - r.left, e.clientY - r.top];
     }
     function onMove(e) {
@@ -368,15 +380,18 @@
         if (!hov) hideTip(); else showTip();
     }
 
-    var txCache = {};
+    var txCache = {}, txNowCache = null;
+    window.addEventListener('abyss:languagechange', function () { txCache = {}; txNowCache = null; tipFor = null; });
     function txOf(type) {
+        if (txCache[type]) return txCache[type];
         var el = root.querySelector('.zd-tx [data-tx="' + type + '"]');
         if (!el) return null;
-        return { name: el.querySelector('b').textContent, size: el.querySelector('i').textContent, note: el.querySelector('s').textContent };
+        return (txCache[type] = { name: el.querySelector('b').textContent, size: el.querySelector('i').textContent, note: el.querySelector('s').textContent });
     }
     function nowLabel() {
+        if (txNowCache !== null) return txNowCache;
         var el = root.querySelector('.zd-tx [data-tx="now"]');
-        return el ? el.textContent : '';
+        return (txNowCache = el ? el.textContent : '');
     }
     function showTip() {
         if (!tip || !hov) return;
@@ -669,9 +684,65 @@
             c.fillStyle = rgba(226, 208, 170, a * 0.88); c.strokeStyle = rgba(130, 104, 66, a * 0.7);
             c.beginPath(); c.ellipse(0, 0, 0.5 * L, 0.34 * L, 0, 0, TAU); c.fill(); c.stroke();
             c.fillStyle = rgba(30, 20, 14, a); c.beginPath(); c.arc(0.3 * L, -0.06 * L, 0.04 * L + 0.05, 0, TAU); c.fill();
+        },
+        dino: function (c, o, k, t, a) {
+            var L = 2.6 * k * o.s, sw = Math.sin(o.beat) * 0.25;
+            c.strokeStyle = rgba(130, 224, 255, a * 0.65); c.lineWidth = lw(L) * 0.45; c.lineCap = 'round';
+            // Flagelo transversal y longitudinal
+            c.beginPath(); c.moveTo(-0.2 * L, 0.2 * L); c.quadraticCurveTo(-0.55 * L, (0.45 + sw) * L, -0.85 * L, (0.25 - sw) * L); c.stroke();
+            // Teca con cuerno apical y dos cuernos antiapicales (Ceratium)
+            c.fillStyle = rgba(110, 210, 240, a * 0.42); c.strokeStyle = rgba(160, 238, 255, a * 0.85); c.lineWidth = lw(L) * 0.4;
+            c.beginPath();
+            c.moveTo(0.85 * L, 0);
+            c.quadraticCurveTo(0.22 * L, -0.18 * L, -0.05 * L, -0.34 * L);
+            c.lineTo(-0.52 * L, -0.46 * L);
+            c.quadraticCurveTo(-0.25 * L, -0.12 * L, -0.22 * L, 0);
+            c.quadraticCurveTo(-0.25 * L, 0.12 * L, -0.48 * L, 0.42 * L);
+            c.lineTo(-0.05 * L, 0.32 * L);
+            c.quadraticCurveTo(0.22 * L, 0.18 * L, 0.85 * L, 0);
+            c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = rgba(195, 248, 255, a * 0.85); c.beginPath(); c.arc(0.06 * L, 0, 0.12 * L, 0, TAU); c.fill();
+        },
+        cocco: function (c, o, k, t, a) {
+            var L = 2.1 * k * o.s, j, ang;
+            c.fillStyle = rgba(175, 238, 234, a * 0.35); c.strokeStyle = rgba(210, 252, 248, a * 0.85); c.lineWidth = lw(L) * 0.35;
+            c.beginPath(); c.arc(0, 0, 0.34 * L, 0, TAU); c.fill();
+            for (j = 0; j < 8; j++) {
+                ang = j * TAU / 8 + t * 0.25 + o.seed;
+                c.beginPath(); c.arc(Math.cos(ang) * 0.38 * L, Math.sin(ang) * 0.38 * L, 0.16 * L, 0, TAU); c.fill(); c.stroke();
+            }
+        },
+        zoea: function (c, o, k, t, a) {
+            var L = 3.2 * k * o.s, fl = Math.sin(o.beat) * 0.22;
+            c.strokeStyle = rgba(242, 210, 175, a * 0.85); c.lineWidth = lw(L) * 0.55; c.lineCap = 'round';
+            // Espina rostral y gran espina dorsal curvada
+            c.beginPath();
+            c.moveTo(0.32 * L, 0.04 * L); c.lineTo(0.88 * L, 0.12 * L);
+            c.moveTo(-0.02 * L, -0.25 * L); c.quadraticCurveTo(-0.22 * L, -0.78 * L, -0.58 * L, -0.82 * L);
+            c.stroke();
+            // Abdomen segmentado
+            c.fillStyle = rgba(246, 218, 185, a * 0.65);
+            c.beginPath(); c.moveTo(-0.24 * L, 0.12 * L); c.quadraticCurveTo(-0.55 * L, (0.38 + fl) * L, -0.78 * L, (0.28 + fl * 1.4) * L); c.lineWidth = lw(L) * 1.1; c.stroke();
+            // Caparazón globoso y ojo compuesto
+            c.strokeStyle = rgba(242, 210, 175, a * 0.85); c.lineWidth = lw(L) * 0.45;
+            c.beginPath(); c.ellipse(0.05 * L, 0, 0.32 * L, 0.26 * L, 0, 0, TAU); c.fill(); c.stroke();
+            c.fillStyle = rgba(16, 20, 28, a); c.beginPath(); c.arc(0.24 * L, -0.02 * L, 0.09 * L + 0.1, 0, TAU); c.fill();
+        },
+        clio: function (c, o, k, t, a) {
+            var L = 3.6 * k * o.s, fa = Math.cos(o.fl);
+            // Parápodos (alas) batiendo
+            c.fillStyle = rgba(248, 198, 218, a * 0.5); c.strokeStyle = rgba(255, 214, 232, a * 0.85); c.lineWidth = lw(L) * 0.4;
+            c.save(); c.scale(fa, 1);
+            c.beginPath(); c.ellipse(-0.34 * L, -0.18 * L, 0.36 * L, 0.16 * L, -0.2, 0, TAU); c.fill(); c.stroke();
+            c.beginPath(); c.ellipse(0.34 * L, -0.18 * L, 0.36 * L, 0.16 * L, 0.2, 0, TAU); c.fill(); c.stroke();
+            c.restore();
+            // Cuerpo fusiforme translúcido + núcleo cálido
+            c.fillStyle = rgba(248, 212, 230, a * 0.48);
+            c.beginPath(); c.moveTo(0, -0.48 * L); c.quadraticCurveTo(0.22 * L, -0.1 * L, 0, 0.56 * L); c.quadraticCurveTo(-0.22 * L, -0.1 * L, 0, -0.48 * L); c.fill(); c.stroke();
+            c.fillStyle = rgba(255, 130, 88, a * 0.82); c.beginPath(); c.ellipse(0, -0.05 * L, 0.09 * L, 0.18 * L, 0, 0, TAU); c.fill();
         }
     };
-    var UPRIGHT = { medusa: 1, sipho: 1, ptero: 1 };
+    var UPRIGHT = { medusa: 1, sipho: 1, ptero: 1, clio: 1 };
 
     /* ---------- Lógica por tipo ---------- */
     function react(o, dx, dy, d) {
@@ -692,6 +763,10 @@
             case 'flarva': o.vx = (ux < 0 ? -1 : 1) * 46 * u; o.dir = ux < 0 ? -1 : 1; o.t = rnd(1, 2); break;
             case 'tomo': o.vx = ux * 22 * u; flash(o.x, o.y, 9 * u, 0.9, o.d, 'y'); break;
             case 'hetero': o.mode = 1; o.vx = ux * 14 * u; o.t = rnd(2, 4); break;
+            case 'dino': o.vx = ux * 10 * u; o.vy = uy * 10 * u; flash(o.x, o.y, 7 * u, 0.95, o.d); break;
+            case 'cocco': o.vx = ux * 6 * u; o.vy = uy * 6 * u; break;
+            case 'zoea': o.vx = ux * 44 * u; o.vy = uy * 36 * u; o.act = 1; o.t = rnd(0.8, 2); flash(o.x, o.y, 5 * u, 0.6, o.d); break;
+            case 'clio': o.mode = 1; o.vx = ux * 15 * u; o.vy = -10 * u; o.t = rnd(1.5, 3); break;
             default: break;
         }
     }
@@ -820,6 +895,37 @@
                 o.oy += o.vy * dt; o.oy -= o.oy * Math.min(1, dt * 0.3);
                 o.ang += angDiff(o.ang, Math.atan2(o.vy, o.vx)) * Math.min(1, dt * 2.5);
                 break;
+            case 'dino':
+                o.beat += dt * 14; o.hd += (Math.random() - 0.5) * 2.2 * dt;
+                o.vx += (Math.cos(o.hd) * 4 * u - o.vx) * Math.min(1, dt * 1.4);
+                o.vy += (Math.sin(o.hd) * 2.5 * u - o.vy) * Math.min(1, dt * 1.4);
+                o.oy += o.vy * dt; o.oy -= o.oy * Math.min(1, dt * 0.25);
+                o.ang += angDiff(o.ang, Math.atan2(o.vy, o.vx)) * Math.min(1, dt * 2);
+                break;
+            case 'cocco':
+                o.vx += (Math.random() - 0.5) * 2.5 * dt; o.vx *= k(-dt * 0.8);
+                o.oy += 1.4 * u * dt; o.oy -= o.oy * Math.min(1, dt * 0.15);
+                break;
+            case 'zoea':
+                o.t -= dt;
+                if (o.t <= 0) {
+                    var za = Math.random() < 0.6 ? rnd(-2.4, -0.7) : rnd(-PI, PI), zsp = rnd(14, 24) * u;
+                    o.vx = Math.cos(za) * zsp; o.vy = Math.sin(za) * zsp; o.act = 1; o.t = rnd(1.0, 2.5);
+                }
+                o.act = Math.max(0, o.act - dt * 2.4);
+                o.vx *= k(-dt * 3.0); o.vy *= k(-dt * 3.8);
+                o.oy += (o.vy + 1.8 * u) * dt; o.oy -= o.oy * Math.min(1, dt * 0.35);
+                o.beat += dt * 12;
+                o.ang += angDiff(o.ang, o.vx >= 0 ? 0.2 : PI - 0.2) * Math.min(1, dt * 2);
+                break;
+            case 'clio':
+                o.t -= dt;
+                if (o.t <= 0) { o.mode = Math.random() < 0.65 ? 1 : 0; o.t = rnd(1.5, 3.8); }
+                o.fl += dt * (o.mode ? 12 : 4);
+                o.vy += ((o.mode ? -6 : 2.5) * u - o.vy) * Math.min(1, dt * 1.6);
+                o.vx += (Math.sin(t * 0.4 + o.seed) * 3.5 * u - o.vx) * Math.min(1, dt * 0.8);
+                o.oy += o.vy * dt; o.oy -= o.oy * Math.min(1, dt * 0.3);
+                break;
         }
     }
 
@@ -833,9 +939,8 @@
             o.cdh = (o.cdh === undefined ? rnd(1, 4) : o.cdh) - dt;
             if (o.cdh > 0 || o.act > 0.3) continue;
             var best = null, bd = 1e9;
-            for (j = 0; j < orgs.length; j++) {
-                p = orgs[j];
-                if (p.type !== 'cop' && p.type !== 'naup' && p.type !== 'ostr') continue;
+            for (j = 0; j < preyList.length; j++) {
+                p = preyList[j];
                 var dx = p.x - o.x, dy = p.y - o.y, d2 = dx * dx + dy * dy;
                 if (d2 < bd) { bd = d2; best = p; }
             }
@@ -962,17 +1067,22 @@
         drawDSL(nf);
 
         // nieve marina
+        ctx.fillStyle = '#d6e6f0';
         for (i = 0; i < snow.length; i++) {
             s = snow[i];
-            ctx.fillStyle = 'rgba(214,230,240,' + (s.a * (0.6 + 0.4 * Math.sin(s.w * 2 + i))).toFixed(3) + ')';
+            ctx.globalAlpha = s.a * (0.6 + 0.4 * Math.sin(s.w * 2 + i));
             ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r * u * 1.15, s.r * u * 0.8, s.w, 0, TAU); ctx.fill();
         }
+        ctx.globalAlpha = 1;
 
+        ctx.fillStyle = 'rgba(150,112,70,0.55)';
+        ctx.beginPath();
         for (i = 0; i < pellets.length; i++) {
             s = pellets[i];
-            ctx.fillStyle = 'rgba(150,112,70,' + s.a.toFixed(3) + ')';
-            ctx.beginPath(); ctx.ellipse(s.x, s.y, 0.45 * u, 0.45 * u * s.len * 1.4, 0, 0, TAU); ctx.fill();
+            ctx.moveTo(s.x + 0.45 * u, s.y);
+            ctx.ellipse(s.x, s.y, 0.45 * u, 0.45 * u * s.len * 1.4, 0, 0, TAU);
         }
+        ctx.fill();
 
         for (i = 0; i < orgs.length; i++) {
             o = orgs[i];
@@ -1036,6 +1146,7 @@
     /* ---------- Tamaño y ciclo de vida ---------- */
     function resize() {
         var r = scene.getBoundingClientRect();
+        sceneRect = r;
         if (!r.width || !r.height) return;
         var oldW = W, oldH = H;
         W = r.width; H = r.height;
