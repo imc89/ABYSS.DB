@@ -76,7 +76,7 @@
 
 ## Deployment
 
-The site is automatically deployed as a static website on **GitHub Pages** from the `main` branch of [`imc89/ABYSS.DB`](https://github.com/imc89/ABYSS.DB).
+The site is automatically deployed as a static website on **GitHub Pages** from the `main` branch: [imc89.github.io/ABYSS.DB](https://imc89.github.io/ABYSS.DB/).
 
 To run it locally, open `index.html` or serve the directory with any static server:
 

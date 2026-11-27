@@ -76,7 +76,7 @@
 
 ## Despliegue
 
-El sitio se despliega automáticamente como página estática en **GitHub Pages** desde la rama principal del repositorio [`imc89/ABYSS.DB`](https://github.com/imc89/ABYSS.DB).
+El sitio se despliega automáticamente como página estática en **GitHub Pages** desde la rama principal del repositorio: [imc89.github.io/ABYSS.DB](https://imc89.github.io/ABYSS.DB/).
 
 Para ejecutarlo localmente, basta con abrir `index.html` o servir la carpeta con cualquier servidor estático:
 
