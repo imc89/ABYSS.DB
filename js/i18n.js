@@ -327,9 +327,9 @@
   }
 
   if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-    fetch(new URL('translations.json', window.location.href), { cache: 'no-store' })
+    fetch(new URL('public/data/translations.json', window.location.href), { cache: 'no-store' })
       .then(function (response) {
-        if (!response.ok) throw new Error('No se pudo cargar translations.json');
+        if (!response.ok) throw new Error('No se pudo cargar public/data/translations.json');
         return response.json();
       })
       .then(function (data) {

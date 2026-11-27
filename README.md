@@ -47,7 +47,6 @@
 ```text
 .
 ├── index.html                  # Documento principal y vistas de la aplicación
-├── translations.json           # Diccionario de traducciones
 ├── css/                        # Hojas de estilo modulares (tema, vistas, responsive)
 ├── js/
 │   ├── app.js                  # Lógica principal, navegación, colecciones y fichas
@@ -60,7 +59,7 @@
 │   └── collection-info.js      # Descripciones extendidas de colecciones
 └── public/
     ├── cursor/                 # Cursores personalizados
-    ├── data/                   # Datos de especies y descripciones de colecciones
+    ├── data/                   # Datos de especies, descripciones y translations.json
     ├── galleries/              # Láminas por zona
     ├── species_galleries/      # Fotografías e ilustraciones de especies
     └── logo/
