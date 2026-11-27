@@ -364,6 +364,7 @@
   var detailBack = document.getElementById('speciesDetailBack');
   var detailToCollection = document.getElementById('speciesDetailToCollection');
   var collectionDetailContent = document.getElementById('collectionDetailContent');
+  var collectionMoreRo = null;
   var collectionDetailTitle = document.getElementById('collectionDetailTitle');
   var collectionDetailKicker = document.getElementById('collectionDetailKicker');
   var collectionDetailBack = document.getElementById('collectionDetailBack');
@@ -1470,7 +1471,8 @@
       moreHint.classList.toggle('is-visible', rest > 4);
     };
     speciesList.addEventListener('scroll', updateMoreHint, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(updateMoreHint).observe(speciesList);
+    if (collectionMoreRo) { collectionMoreRo.disconnect(); collectionMoreRo = null; }
+    if (window.ResizeObserver) { collectionMoreRo = new ResizeObserver(updateMoreHint); collectionMoreRo.observe(speciesList); }
     requestAnimationFrame(updateMoreHint);
   }
 
@@ -1504,12 +1506,15 @@
     row.appendChild(copy);
     row.appendChild(arrow);
 
+    var rowRect = null;
+    row.addEventListener('pointerenter', function () { rowRect = row.getBoundingClientRect(); }, { passive: true });
     row.addEventListener('pointermove', function (event) {
-      var rect = row.getBoundingClientRect();
+      var rect = rowRect || (rowRect = row.getBoundingClientRect());
       row.style.setProperty('--species-spot-x', (event.clientX - rect.left) + 'px');
       row.style.setProperty('--species-spot-y', (event.clientY - rect.top) + 'px');
     }, { passive: true });
     row.addEventListener('pointerleave', function () {
+      rowRect = null;
       row.style.setProperty('--species-spot-x', '50%');
       row.style.setProperty('--species-spot-y', '50%');
     }, { passive: true });
@@ -2624,12 +2629,16 @@ zoneCount.textContent = tx(matching.length === 1 ? 'uiRegisteredOne' : 'uiRegist
     }
   });
 
+  var stageRect = null;
+  window.addEventListener('resize', function () { stageRect = null; }, { passive: true });
+  stage.addEventListener('pointerenter', function () { stageRect = stage.getBoundingClientRect(); }, { passive: true });
   stage.addEventListener('pointermove', function (e) {
-    var r = stage.getBoundingClientRect();
+    var r = stageRect || (stageRect = stage.getBoundingClientRect());
     stage.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     stage.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, { passive: true });
   stage.addEventListener('pointerleave', function () {
+    stageRect = null;
     stage.style.setProperty('--mx', '50%'); stage.style.setProperty('--my', '50%');
-  });
+  }, { passive: true });
 })();

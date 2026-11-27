@@ -268,17 +268,19 @@
     };
 
     /* Delegación: un único listener en lugar de varios por cada sugerencia. */
+    var lastSuggDiv = null, lastSuggRect = null;
     searchSuggestions.addEventListener('pointermove', function (event) {
       var div = event.target.closest && event.target.closest('.search-suggestion-item');
       if (!div) return;
-      var rect = div.getBoundingClientRect();
-      div.style.setProperty('--sx', (event.clientX - rect.left) + 'px');
-      div.style.setProperty('--sy', (event.clientY - rect.top) + 'px');
+      if (div !== lastSuggDiv) { lastSuggDiv = div; lastSuggRect = div.getBoundingClientRect(); }
+      div.style.setProperty('--sx', (event.clientX - lastSuggRect.left) + 'px');
+      div.style.setProperty('--sy', (event.clientY - lastSuggRect.top) + 'px');
     }, { passive: true });
 
     searchSuggestions.addEventListener('pointerout', function (event) {
       var div = event.target.closest && event.target.closest('.search-suggestion-item');
       if (!div || div.contains(event.relatedTarget)) return;
+      if (div === lastSuggDiv) { lastSuggDiv = null; lastSuggRect = null; }
       div.style.setProperty('--sx', '50%');
       div.style.setProperty('--sy', '50%');
     }, { passive: true });
@@ -310,12 +312,15 @@
   }
 
   if (searchShell) {
+    var shellRect = null;
+    searchShell.addEventListener('pointerenter', function () { shellRect = searchShell.getBoundingClientRect(); }, { passive: true });
     searchShell.addEventListener('pointermove', function (event) {
-      var rect = searchShell.getBoundingClientRect();
+      var rect = shellRect || (shellRect = searchShell.getBoundingClientRect());
       searchShell.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
       searchShell.style.setProperty('--my', (event.clientY - rect.top) + 'px');
     }, { passive: true });
     searchShell.addEventListener('pointerleave', function () {
+      shellRect = null;
       searchShell.style.setProperty('--mx', '50%');
       searchShell.style.setProperty('--my', '50%');
     }, { passive: true });

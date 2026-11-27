@@ -1008,6 +1008,7 @@
             drawInset(t);
         }
     }
+    var tipBg = null, tipBgW = 0, tipBgH = 0;
     function drawInset(t) {
         if (!tipCtx || !hov || !tip.classList.contains('is-on')) return;
         var iw = tipCv.clientWidth || 88, ih = tipCv.clientHeight || 56;
@@ -1015,9 +1016,12 @@
         if (tipCv.width !== Math.round(iw * ratio)) { tipCv.width = Math.round(iw * ratio); tipCv.height = Math.round(ih * ratio); }
         tipCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
         tipCtx.clearRect(0, 0, iw, ih);
-        var bg = tipCtx.createRadialGradient(iw / 2, ih / 2, 2, iw / 2, ih / 2, iw * 0.65);
-        bg.addColorStop(0, 'rgba(14,52,74,1)'); bg.addColorStop(1, 'rgba(2,10,16,1)');
-        tipCtx.fillStyle = bg; tipCtx.fillRect(0, 0, iw, ih);
+        if (!tipBg || tipBgW !== iw || tipBgH !== ih) {
+            tipBgW = iw; tipBgH = ih;
+            tipBg = tipCtx.createRadialGradient(iw / 2, ih / 2, 2, iw / 2, ih / 2, iw * 0.65);
+            tipBg.addColorStop(0, 'rgba(14,52,74,1)'); tipBg.addColorStop(1, 'rgba(2,10,16,1)');
+        }
+        tipCtx.fillStyle = tipBg; tipCtx.fillRect(0, 0, iw, ih);
         var inf = INFO[hov.type], z = inf.z;
         if (hov.type === 'salp' && hov.chain > 1) z = 3.4;
         tipCtx.save();
