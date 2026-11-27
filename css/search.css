@@ -1,0 +1,444 @@
+/* 2.1 -> El modo seleccionado del search-mode-toggle debe tener cursor.cur */
+.search-mode-toggle button[aria-pressed="true"],
+.search-mode-toggle button.is-active {
+  cursor: url('../public/cursor/cursor.cur'), auto;
+}
+
+/* 2.2 -> El modo no seleccionado del search-mode-toggle debe tener cursor_hover.cur */
+.search-mode-toggle button:not([aria-pressed="true"]) {
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+}
+
+.search-shell {
+  --search-neon: 0, 140, 240;
+  --search-neon-bright: 150, 220, 250;
+  --neon: 0, 140, 240;
+  --neon-bright: 80, 195, 255;
+  --mx: 50%;
+  --my: 50%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(360px, 39vw, 490px);
+  height: 44px;
+  border: 1.2px solid transparent;
+  border-radius: 17px;
+  background:
+    radial-gradient(190px circle at var(--mx) var(--my), rgba(80, 165, 205, .075), transparent 72%) padding-box,
+    linear-gradient(180deg, rgba(5, 15, 23, .95), rgba(1, 6, 12, .98)) padding-box,
+    linear-gradient(132deg, rgba(245, 250, 253, .56) 0%, rgba(126, 151, 168, .22) 15%, rgba(226, 239, 246, .38) 34%, rgba(66, 88, 105, .18) 57%, rgba(224, 236, 243, .42) 79%, rgba(112, 137, 154, .26) 100%) border-box;
+  box-shadow:
+    0 9px 25px rgba(0, 0, 0, .72),
+    0 0 18px rgba(var(--search-neon), .09),
+    0 1px 0 rgba(242, 249, 252, .18),
+    inset 0 1px 0 rgba(245, 250, 253, .17),
+    inset 0 -1px 0 rgba(95, 135, 158, .17),
+    inset 0 12px 22px rgba(0, 0, 0, .48);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  isolation: isolate;
+  pointer-events: auto;
+  transition: border-color .3s ease, box-shadow .35s ease, background .3s ease;
+}
+
+.search-backlight {
+  position: absolute;
+  inset: -25px -34px;
+  z-index: -1;
+  border-radius: 30px;
+  pointer-events: none;
+  opacity: .72;
+  background: radial-gradient(ellipse 150px 68px at var(--mx) var(--my), rgba(170, 220, 240, .22) 0%, rgba(65, 165, 210, .14) 28%, rgba(0, 105, 185, .055) 57%, transparent 82%);
+  filter: blur(19px);
+  transition: opacity .28s ease, filter .28s ease, background .2s ease;
+}
+
+.search-shell::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 15px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .46;
+  background:
+    radial-gradient(170px circle at var(--mx) var(--my), rgba(230, 246, 253, .22), rgba(112, 185, 215, .085) 38%, transparent 76%),
+    linear-gradient(115deg, transparent 12%, rgba(220, 241, 250, .025) 44%, rgba(255, 255, 255, .055) 50%, transparent 66%);
+  transition: opacity .22s ease, filter .22s ease;
+  filter: blur(.15px);
+}
+
+.search-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.15px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(104px circle at var(--mx) var(--my), rgba(255, 255, 255, .98) 0%, rgba(231, 244, 250, .82) 4%, rgba(190, 215, 228, .5) 13%, rgba(130, 160, 178, .16) 29%, rgba(115, 145, 164, 0) 61%),
+    linear-gradient(112deg, rgba(238, 247, 251, .12) 0%, rgba(90, 112, 128, .09) 21%, rgba(245, 250, 253, .27) 43%, rgba(255, 255, 255, .42) 50%, rgba(120, 149, 165, .12) 59%, rgba(220, 234, 241, .2) 82%, rgba(80, 101, 117, .12) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .62;
+  filter: blur(.1px);
+  transition: opacity .2s ease, filter .2s ease;
+}
+
+.search-shell:hover {
+  border-color: rgba(205, 230, 241, .72);
+  box-shadow:
+    0 9px 28px rgba(0, 0, 0, .78),
+    0 0 20px rgba(var(--search-neon), .17),
+    0 0 36px rgba(125, 190, 220, .1),
+    0 1px 0 rgba(248, 252, 255, .24),
+    inset 0 1px 0 rgba(245, 252, 255, .24),
+    inset 0 -1px 0 rgba(125, 175, 198, .2),
+    inset 0 12px 22px rgba(0, 0, 0, .44);
+}
+
+.search-shell:hover .search-backlight {
+  opacity: 1;
+  filter: blur(21px);
+}
+
+.search-shell:hover::before {
+  opacity: .92;
+  filter: brightness(1.22);
+}
+
+.search-shell:hover::after {
+  opacity: 1;
+  filter: brightness(1.12);
+}
+
+.search-shell:focus-within .search-backlight {
+  opacity: .92;
+  filter: blur(20px);
+}
+
+.search-shell:focus-within::before {
+  opacity: .82;
+}
+
+.search-shell:focus-within::after {
+  opacity: .84;
+}
+
+.search-shell.is-input-focused {
+  animation: buttonNeon 7s ease-in-out infinite;
+}
+
+.search-shell.is-input-focused .search-backlight {
+  opacity: 1;
+  filter: blur(22px);
+}
+
+.search-shell.is-input-focused::before {
+  opacity: .92;
+  filter: brightness(1.18);
+}
+
+.search-shell.is-input-focused::after {
+  opacity: .96;
+  filter: brightness(1.12);
+}
+
+/* Sugerencias desplegables de búsqueda predictiva */
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(5, 15, 23, .98), rgba(1, 6, 12, .99));
+  border: 1px solid rgba(138, 174, 192, .35);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .85), 0 0 15px rgba(0, 140, 240, .15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 20;
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px;
+  display: none;
+  perspective: 1000px;
+}
+
+.search-suggestions::-webkit-scrollbar {
+  width: 5px;
+}
+
+.search-suggestions::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.search-suggestions::-webkit-scrollbar-thumb {
+  background: rgba(80, 180, 225, .3);
+  border-radius: 10px;
+}
+
+.search-suggestions::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 220, 255, .6);
+}
+
+.search-suggestion-item {
+  --sx: 50%;
+  --sy: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: rgba(218, 238, 246, .92);
+  font: 500 .8rem/1.4 var(--font-ui);
+  transition:
+    background .24s ease,
+    color .24s ease,
+    border-color .28s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: linear-gradient(100deg, rgba(255, 255, 255, .012), transparent 65%);
+  animation: suggestionCascadeIn .65s cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 10) * 95ms);
+  will-change: transform, opacity;
+}
+
+.search-suggestion-item+.search-suggestion-item {
+  margin-top: 2px;
+  border-top: 1px solid rgba(85, 185, 235, .22);
+  box-shadow: 0 -1px 0 rgba(0, 4, 10, .85);
+}
+
+/* Haz de luz que sigue al cursor, inspirado en el foco del menú. */
+.search-suggestion-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(125px circle at var(--sx) var(--sy), rgba(105, 210, 255, .22), rgba(0, 135, 215, .09) 42%, transparent 76%),
+    linear-gradient(105deg, rgba(0, 105, 180, .16), rgba(0, 55, 105, .07) 72%, transparent);
+  transition: opacity .25s ease;
+}
+
+.search-suggestion-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(90px circle at var(--sx) var(--sy), rgba(235, 250, 255, .92), rgba(130, 215, 245, .38) 22%, transparent 62%),
+    linear-gradient(110deg, rgba(120, 215, 250, .38), rgba(45, 145, 205, .08) 55%, rgba(120, 215, 250, .2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+
+.search-suggestion-item:hover {
+  color: #ffffff;
+  border-color: rgba(115, 205, 240, .42);
+  background: linear-gradient(100deg, rgba(0, 105, 180, .25), rgba(0, 55, 105, .14));
+  box-shadow:
+    0 3px 13px rgba(0, 0, 0, .62),
+    0 0 13px rgba(0, 145, 220, .18),
+    inset 0 1px 0 rgba(220, 245, 255, .1);
+  text-shadow: 0 0 8px rgba(115, 210, 250, .42);
+  transform: translateX(2px);
+}
+
+.search-suggestion-item:hover::before,
+.search-suggestion-item:hover::after {
+  opacity: 1;
+}
+
+.search-suggestion-item>span,
+.search-suggestion-item .suggestion-particles {
+  position: relative;
+  z-index: 1;
+}
+
+.search-suggestion-item .s-latin {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: .76rem;
+  color: rgba(145, 195, 220, .75);
+  transition: color .24s ease, text-shadow .24s ease;
+}
+
+.search-suggestion-item:hover .s-latin {
+  color: rgba(190, 230, 248, .96);
+  text-shadow: 0 0 7px rgba(65, 175, 225, .3);
+}
+
+.suggestion-particles {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0 !important;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.suggestion-particles i {
+  position: absolute;
+  left: var(--x);
+  bottom: -4px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  opacity: 0;
+  background: rgba(210, 245, 255, .98);
+  box-shadow: 0 0 4px 1px rgba(125, 220, 255, .85), 0 0 10px 2px rgba(0, 145, 230, .5);
+  transform: translate3d(0, 0, 0) scale(.65);
+}
+
+.search-suggestion-item:hover .suggestion-particles i {
+  animation: suggestionParticleRise var(--duration) ease-out var(--delay) infinite;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: rgba(160, 198, 215, .82);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  z-index: 2;
+  transition: stroke .25s ease, filter .25s ease;
+}
+
+.future-search {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 160px 0 43px;
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  background: transparent;
+  color: rgba(218, 238, 246, .96);
+  font: 500 .8rem/1 var(--font-ui);
+  letter-spacing: .105em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+  z-index: 1;
+}
+
+/* La X nativa para limpiar el campo de búsqueda usa el cursor interactivo */
+#futureSearch::-webkit-search-cancel-button {
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer !important;
+}
+
+#futureSearch::-ms-clear {
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer !important;
+}
+
+.future-search::placeholder {
+  color: rgba(161, 190, 203, .72);
+  opacity: 1;
+}
+
+.search-shell:focus-within .search-icon {
+  stroke: rgba(220, 243, 252, .98);
+  filter: drop-shadow(0 0 5px rgba(105, 195, 235, .66)) drop-shadow(0 0 10px rgba(0, 130, 200, .3));
+}
+
+.search-mode-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 146px;
+  height: 31px;
+  padding: 2px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border: 1px solid rgba(138, 174, 192, .28);
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(0, 5, 10, .88), rgba(3, 13, 21, .94));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8), 0 1px 0 rgba(220, 240, 250, .045);
+  z-index: 2;
+}
+
+.search-mode-toggle::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 3px);
+  border: 1px solid rgba(177, 213, 229, .43);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(34, 83, 108, .62), rgba(6, 30, 46, .84));
+  box-shadow: 0 0 9px rgba(0, 130, 205, .17), inset 0 1px 0 rgba(225, 245, 255, .14);
+  transition: transform .28s cubic-bezier(.2, .75, .25, 1), border-color .25s ease, box-shadow .25s ease;
+  pointer-events: none;
+}
+
+.search-mode-toggle[data-mode="latin"]::before {
+  transform: translateX(100%);
+}
+
+.search-mode-toggle button {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(135, 165, 180, .78);
+  font: 600 .6rem/1 var(--font-ui);
+  letter-spacing: .075em;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition: color .25s ease, text-shadow .25s ease;
+}
+
+.search-mode-toggle button[aria-pressed="true"] {
+  color: #e2f5fc;
+  border: 1px solid rgba(80, 195, 255, .5);
+  animation: buttonNeon 7s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(130, 210, 245, .58), 0 0 15px rgba(0, 135, 210, .34);
+}
+
+.search-mode-toggle button[aria-pressed="true"]:hover {
+  color: #ffffff;
+  animation: buttonNeon 7s ease-in-out infinite;
+}
+
+.search-mode-toggle button:not([aria-pressed="true"]):hover {
+  color: #f0fbff;
+}
+
+.search-mode-toggle:focus-within::before {
+  border-color: rgba(210, 238, 249, .64);
+  box-shadow: 0 0 12px rgba(0, 150, 220, .26), inset 0 1px 0 rgba(245, 252, 255, .2);
+}
+
+.search-mode-toggle button:focus-visible {
+  outline: 1px solid rgba(170, 220, 242, .8);
+  outline-offset: -2px;
+}

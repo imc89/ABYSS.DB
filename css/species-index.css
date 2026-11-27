@@ -1,0 +1,767 @@
+/* ==========================================================================
+   ÍNDICE DE ESPECIES — vista "Especies"
+   Lista alfabética con selector de orden (común / latín), barra de letras
+   fija y entrada escalonada. Reutiliza .species-list-item de la colección.
+   ========================================================================== */
+.species-index-view {
+  max-width: 1040px;
+}
+
+/* ---------- Barra de herramientas: orden + contador ---------- */
+.species-index-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 2px 0 14px;
+}
+
+.species-sort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.species-sort-label {
+  font: 600 .68rem/1 var(--font-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #6f9db3;
+}
+
+.species-sort-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(138, 174, 192, .28);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(0, 5, 10, .88), rgba(3, 13, 21, .94));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8), 0 1px 0 rgba(220, 240, 250, .045);
+}
+
+/* Indicador que se desliza entre "común" y "latín" */
+.species-sort-toggle::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 3px);
+  border: 1px solid rgba(177, 213, 229, .43);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(34, 83, 108, .62), rgba(6, 30, 46, .84));
+  box-shadow: 0 0 9px rgba(0, 130, 205, .17), inset 0 1px 0 rgba(225, 245, 255, .14);
+  transition: transform .28s cubic-bezier(.2, .75, .25, 1);
+  pointer-events: none;
+}
+
+.species-index-view[data-sort="latin"] .species-sort-toggle::before {
+  transform: translateX(calc(100% + 2px));
+}
+
+.species-sort-toggle button {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(135, 165, 180, .82);
+  font: 600 .7rem/1 var(--font-ui);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .25s ease, text-shadow .25s ease;
+}
+
+.species-sort-toggle button[aria-pressed="true"] {
+  color: #e2f5fc;
+  text-shadow: 0 0 8px rgba(130, 210, 245, .58);
+}
+
+.species-sort-toggle button:not([aria-pressed="true"]):hover {
+  color: #f0fbff;
+}
+
+.species-sort-toggle button:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .85);
+  outline-offset: 1px;
+}
+
+.species-index-count {
+  margin: 0;
+  color: rgba(135, 190, 213, .72);
+  font: 500 .76rem/1 var(--font-ui);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* ---------- Barra de letras (se queda fija al desplazar) ---------- */
+.species-letters {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  gap: 3px;
+  margin: 0 0 6px;
+  padding: 7px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid rgba(138, 174, 192, .2);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(4, 14, 22, .96), rgba(1, 6, 11, .97));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(220, 240, 250, .06);
+}
+
+.species-letters:empty {
+  display: none;
+}
+
+.species-letters::-webkit-scrollbar {
+  display: none;
+}
+
+.species-letters button {
+  flex: 1 0 28px;
+  min-width: 28px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #a9d3e6;
+  font: 600 .74rem/1 var(--font-ui);
+  transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.species-letters button:hover:not(:disabled) {
+  color: #fff;
+  border-color: rgba(var(--neon-bright), .45);
+  background: rgba(0, 105, 180, .2);
+}
+
+/* La caja de selección la dibuja .species-letters-thumb, que se desliza entre letras */
+.species-letters button {
+  position: relative;
+  z-index: 1;
+}
+
+.species-letters button.is-current {
+  color: #fff;
+  text-shadow: 0 0 8px rgba(var(--neon-bright), .85);
+}
+
+/* Letra por la que está pasando el indicador durante el recorrido */
+.species-letters button.is-passing {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(var(--neon-bright), .95);
+}
+
+.species-letters-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 28px;
+  height: 30px;
+  border: 1px solid rgba(var(--neon-bright), .6);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(34, 83, 108, .62), rgba(6, 30, 46, .84));
+  box-shadow: 0 0 10px rgba(var(--neon), .35), inset 0 1px 0 rgba(225, 245, 255, .14);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform .16s cubic-bezier(.3, .8, .2, 1),
+    width .16s ease,
+    height .16s ease,
+    opacity .2s ease,
+    box-shadow .2s ease;
+}
+
+.species-letters-thumb.is-ready {
+  opacity: 1;
+}
+
+.species-letters-thumb.is-moving {
+  box-shadow:
+    0 0 18px rgba(var(--neon-bright), .7),
+    0 0 30px rgba(var(--neon), .4),
+    inset 0 1px 0 rgba(225, 245, 255, .2);
+}
+
+.species-letters button:disabled {
+  opacity: .26;
+  cursor: url('../public/cursor/cursor.cur'), auto;
+}
+
+.species-letters button:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .85);
+  outline-offset: -2px;
+}
+
+/* ---------- Grupos por letra y filas ---------- */
+.species-index-group {
+  scroll-margin-top: 58px;
+}
+
+.species-index-letter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: #dff4fb;
+  text-shadow: 0 0 18px rgba(var(--neon), .55);
+}
+
+.species-index-letter i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(170, 205, 222, .32), transparent);
+}
+
+.species-index-letter small {
+  font: 500 .7rem/1 var(--font-ui);
+  letter-spacing: .12em;
+  color: rgba(135, 190, 213, .6);
+}
+
+.species-index-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 8px;
+}
+
+.species-index-list .species-list-item {
+  min-height: 54px;
+  padding: 9px 11px;
+}
+
+.species-index-list .species-list-name {
+  text-transform: uppercase;
+}
+
+/* Ordenado por latín: el nombre científico es el principal y el común pasa a secundario */
+.species-list-name.is-latin {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.species-list-latin.is-common {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: .68rem;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.view.active.species-index-view .species-list-item {
+  animation: speciesIndexRowIn .45s cubic-bezier(.2, .7, .2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+
+@media (max-width: 640px) {
+  /* ---------- Adaptación a móvil y reducción de movimiento ---------- */
+  .species-index-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .species-sort {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .species-sort-toggle {
+    width: 100%;
+  }
+
+  .species-sort-toggle button {
+    padding: 10px 8px;
+    font-size: .66rem;
+  }
+
+  .species-index-list {
+    grid-template-columns: 1fr;
+  }
+
+  .species-index-letter {
+    font-size: 1.45rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .species-letters-thumb {
+    transition: none;
+  }
+
+  .species-sort-toggle::before {
+    transition: none;
+  }
+
+  .view.active.species-index-view .species-list-item {
+    animation: none;
+  }
+
+}
+
+/* ==========================================================================
+   FILTRO POR FAMILIA — selector desplegable con buscador
+   Pensado para cientos de familias: un único botón muestra la elegida y abre
+   un panel con búsqueda, letras de grupo y recuentos. Misma caja metálica y
+   mismo neón que el resto de controles del índice.
+   ========================================================================== */
+@keyframes familyPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.species-family {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  min-width: 0;
+}
+
+.species-family[hidden] {
+  display: none;
+}
+
+.species-family .species-sort-label {
+  flex: none;
+}
+
+.family-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 460px;
+}
+
+.family-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid rgba(138, 174, 192, .28);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(0, 5, 10, .88), rgba(3, 13, 21, .94));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8), 0 1px 0 rgba(220, 240, 250, .045);
+  color: rgba(170, 205, 222, .92);
+  font: 600 .7rem/1 var(--font-ui);
+  letter-spacing: .07em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: color .25s ease, border-color .25s ease, box-shadow .25s ease, text-shadow .25s ease;
+}
+
+.family-trigger:hover,
+.family-trigger[aria-expanded="true"] {
+  color: #f0fbff;
+  border-color: rgba(var(--neon-bright), .55);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8), 0 0 12px rgba(var(--neon), .25);
+}
+
+.family-trigger.is-filtered {
+  color: #e2f5fc;
+  text-shadow: 0 0 8px rgba(130, 210, 245, .58);
+}
+
+.family-trigger:focus-visible,
+.family-clear:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .85);
+  outline-offset: 2px;
+}
+
+.family-trigger-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.family-trigger-count {
+  flex: none;
+  font: 500 .62rem/1 var(--font-ui);
+  letter-spacing: .06em;
+  color: rgba(135, 190, 213, .7);
+}
+
+.family-trigger-chev {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .25s ease;
+}
+
+.family-trigger[aria-expanded="true"] .family-trigger-chev {
+  transform: rotate(180deg);
+}
+
+.family-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(104, 180, 211, .24);
+  border-radius: 11px;
+  background: rgba(2, 15, 24, .76);
+  color: rgba(160, 213, 233, .88);
+  transition: border-color .22s, box-shadow .22s, color .22s, background .22s;
+}
+
+.family-clear[hidden] {
+  display: none;
+}
+
+.family-clear:hover {
+  color: #fff;
+  border-color: rgba(102, 220, 255, .62);
+  background: rgba(5, 35, 52, .9);
+  box-shadow: 0 0 14px rgba(0, 140, 220, .2);
+}
+
+.family-clear svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.family-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: max(100%, 300px);
+  max-width: min(440px, calc(100vw - 48px));
+  max-height: min(380px, 60vh);
+  border: 1px solid rgba(138, 174, 192, .35);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(5, 15, 23, .98), rgba(1, 6, 12, .99));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .85), 0 0 15px rgba(0, 140, 240, .15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: familyPanelIn .22s cubic-bezier(.2, .7, .2, 1);
+}
+
+.family-panel[hidden] {
+  display: none;
+}
+
+.family-search {
+  position: relative;
+  flex: none;
+  padding: 8px 8px 4px;
+}
+
+.family-search svg {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  pointer-events: none;
+  fill: none;
+  stroke: rgba(160, 198, 215, .82);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.family-search input {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border: 1px solid rgba(138, 174, 192, .28);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(0, 5, 10, .7);
+  color: rgba(218, 238, 246, .96);
+  font: 500 .76rem/1 var(--font-ui);
+  letter-spacing: .06em;
+  transition: border-color .22s, box-shadow .22s;
+}
+
+.family-search input::placeholder {
+  color: rgba(161, 190, 203, .65);
+}
+
+.family-search input:focus {
+  border-color: rgba(var(--neon-bright), .6);
+  box-shadow: 0 0 12px rgba(var(--neon), .25);
+}
+
+.family-options {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 6px 8px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(80, 180, 225, .3) transparent;
+}
+
+.family-options::-webkit-scrollbar {
+  width: 5px;
+}
+
+.family-options::-webkit-scrollbar-thumb {
+  background: rgba(80, 180, 225, .3);
+  border-radius: 10px;
+}
+
+.family-options::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 220, 255, .6);
+}
+
+.family-group-letter {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 10px 4px;
+  background: linear-gradient(180deg, rgba(4, 13, 21, .99) 70%, rgba(4, 13, 21, 0));
+  color: #7fb4cc;
+  font: 500 .85rem/1 var(--font-display);
+  text-shadow: 0 0 12px rgba(var(--neon), .5);
+}
+
+.family-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(218, 238, 246, .9);
+  font: 500 .76rem/1.3 var(--font-ui);
+  text-align: left;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, text-shadow .2s ease;
+}
+
+.family-option span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.family-option small {
+  flex: none;
+  font: 500 .64rem/1 var(--font-ui);
+  letter-spacing: .06em;
+  color: rgba(135, 190, 213, .65);
+}
+
+.family-option:hover,
+.family-option:focus-visible {
+  outline: none;
+  color: #fff;
+  border-color: rgba(var(--neon-bright), .4);
+  background: rgba(0, 105, 180, .2);
+  text-shadow: 0 0 8px rgba(var(--neon-bright), .5);
+}
+
+.family-option.is-selected {
+  color: #fff;
+  border-color: rgba(var(--neon-bright), .35);
+  background: linear-gradient(100deg, rgba(0, 105, 180, .25), rgba(0, 55, 105, .14));
+  text-shadow: 0 0 8px rgba(130, 210, 245, .58);
+}
+
+.family-empty {
+  margin: 0;
+  padding: 14px 10px;
+  color: rgba(150, 190, 207, .75);
+  font-size: .76rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .species-family {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .family-picker {
+    max-width: none;
+  }
+
+  .family-panel {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-panel {
+    animation: none;
+  }
+
+  .family-trigger-chev {
+    transition: none;
+  }
+
+}
+
+/* ==========================================================================
+   INDICADORES ESTILO TAB BAR — barra de letras y chips de familia
+   Resplandor degradado + píldora fina en la base que se desliza hasta la
+   opción activa; al pulsar, la opción encoge, aparece un círculo táctil y al
+   soltar sale un anillo. Los colores se cambian con --tab-a / --tab-b.
+   ========================================================================== */
+.species-letters,
+.species-family-chips {
+  --tab-a: 110, 91, 255;
+  --tab-b: 56, 198, 255;
+}
+
+@keyframes tabTouchIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(.9);
+  }
+}
+
+@keyframes tabRing {
+  from {
+    opacity: .75;
+    transform: translate(-50%, -50%) scale(.85);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+.species-letters-thumb,
+.species-family-thumb {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+  background: radial-gradient(ellipse 100% 100% at 50% 100%, rgba(var(--tab-a), .38), rgba(var(--tab-a), 0) 72%);
+  transition:
+    transform .45s cubic-bezier(.215, .61, .355, 1),
+    width .45s cubic-bezier(.215, .61, .355, 1),
+    height .3s ease,
+    opacity .25s ease;
+}
+
+/* Píldora de la base */
+.species-letters-thumb::after,
+.species-family-thumb::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: min(30px, calc(100% - 16px));
+  height: 3.5px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--tab-a)), rgb(var(--tab-b)));
+  box-shadow: 0 0 8px rgba(var(--tab-b), .7), 0 0 16px rgba(var(--tab-a), .45);
+}
+
+.species-letters button,
+.species-family-chips button {
+  transition:
+    color .35s ease,
+    text-shadow .35s ease,
+    border-color .2s ease,
+    background .2s ease,
+    transform .14s ease;
+}
+
+.species-letters button.is-current,
+.species-family-chips button[aria-pressed="true"] {
+  color: #f2faff;
+}
+
+/* Pulsación */
+.species-letters button.is-pressing,
+.species-family-chips button.is-pressing {
+  transform: scale(.86);
+}
+
+.tab-touch,
+.tab-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tab-touch {
+  background: rgba(215, 215, 230, .3);
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  animation: tabTouchIn .3s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+.tab-ring {
+  border: 2px solid rgba(255, 255, 255, .85);
+  animation: tabRing .45s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .species-letters-thumb,
+  .species-family-thumb {
+    transition: none;
+  }
+
+  .tab-touch,
+  .tab-ring {
+    animation: none;
+    display: none;
+  }
+
+}

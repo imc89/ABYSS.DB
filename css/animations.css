@@ -1,0 +1,225 @@
+@keyframes suggestionParticleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(.55);
+  }
+  18% {
+    opacity: .9;
+  }
+  68% {
+    opacity: .55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), -46px, 0) scale(.18);
+  }
+}
+
+@keyframes menuLogoBlueGlow {
+  0% {
+    border-color: rgb(51, 114, 153);
+    box-shadow: 0 0 5px rgba(0, 123, 255, .2), inset 0 0 5px rgba(0, 247, 255, .1), 0 2px 0 #000;
+  }
+  100% {
+    border-color: rgb(102, 242, 255);
+    box-shadow: 0 0 20px rgba(0, 132, 255, .6), inset 0 0 10px rgba(0, 170, 255, .4), 0 2px 0 #000;
+  }
+}
+
+@keyframes neon {
+  0%,100% {
+    border-color: rgba(var(--neon-bright), .85);
+    box-shadow:
+      0 0 16px rgba(var(--neon), .7),
+      0 0 40px rgba(var(--neon), .35),
+      inset 0 0 16px rgba(var(--neon), .25);
+  }
+  50% {
+    border-color: rgba(var(--neon), .35);
+    box-shadow:
+      0 0 6px rgba(var(--neon), .2),
+      0 0 18px rgba(var(--neon), .1),
+      inset 0 0 6px rgba(var(--neon), .08);
+  }
+}
+
+@keyframes buttonNeon {
+  0%,100% {
+    border-color: rgba(var(--neon-bright), .9);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, .85),
+      inset 0 1px 0 rgba(180, 220, 255, .15),
+      0 0 14px rgba(var(--neon), .65),
+      0 0 26px rgba(var(--neon), .3),
+      inset 0 0 10px rgba(var(--neon), .25);
+  }
+  50% {
+    border-color: rgba(var(--neon), .35);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, .85),
+      inset 0 1px 0 rgba(180, 220, 255, .08),
+      0 0 5px rgba(var(--neon), .2),
+      inset 0 0 4px rgba(var(--neon), .08);
+  }
+}
+
+@keyframes menuOpenHoverNeon {
+  0%,100% {
+    border-color: rgba(var(--neon-bright), 1);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, .95),
+      0 0 18px rgba(var(--neon-bright), .82),
+      0 0 38px rgba(var(--neon), .55),
+      inset 0 0 15px rgba(var(--neon-bright), .28);
+  }
+  50% {
+    border-color: rgba(var(--neon), .78);
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, .95),
+      0 0 9px rgba(var(--neon), .42),
+      0 0 22px rgba(var(--neon), .25),
+      inset 0 0 8px rgba(var(--neon), .16);
+  }
+}
+
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes speciesCollectionGlow {
+  0% {
+    border-color: rgba(51, 114, 153, .58);
+    box-shadow:
+      0 12px 27px rgba(0, 0, 0, .62),
+      0 0 6px rgba(0, 123, 255, .12),
+      inset 0 1px 0 rgba(210, 240, 250, .09),
+      inset 0 -16px 24px rgba(0, 0, 0, .3);
+  }
+  100% {
+    border-color: rgba(102, 220, 255, .72);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, .68),
+      0 0 18px rgba(0, 132, 255, .25),
+      0 0 30px rgba(0, 170, 255, .09),
+      inset 0 1px 0 rgba(230, 250, 255, .16),
+      inset 0 0 13px rgba(0, 145, 220, .12),
+      inset 0 -16px 24px rgba(0, 0, 0, .28);
+  }
+}
+
+@keyframes speciesChevronIdle {
+  0%,100% {
+    border-color: rgba(91, 180, 216, .38);
+    box-shadow:
+      0 2px 7px rgba(0, 0, 0, .5),
+      0 0 6px rgba(0, 139, 210, .12),
+      inset 0 1px 0 rgba(232, 251, 255, .16),
+      inset 0 -5px 9px rgba(0, 0, 0, .28);
+  }
+  50% {
+    border-color: rgba(102, 220, 255, .62);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, .5),
+      0 0 12px rgba(0, 150, 235, .23),
+      inset 0 1px 0 rgba(232, 251, 255, .22),
+      inset 0 0 8px rgba(0, 145, 220, .16);
+  }
+}
+
+@keyframes speciesCollectionButtonPulse {
+  0%,100% {
+    border-color: rgba(75, 165, 205, .52);
+    box-shadow:
+      0 3px 9px rgba(0, 0, 0, .58),
+      0 0 7px rgba(0, 132, 205, .15),
+      inset 0 1px 0 rgba(245, 253, 255, .2),
+      inset 0 -1px 0 rgba(0, 0, 0, .5),
+      inset 0 0 8px rgba(0, 143, 215, .12);
+  }
+  50% {
+    border-color: rgba(102, 224, 255, .88);
+    box-shadow:
+      0 3px 10px rgba(0, 0, 0, .6),
+      0 0 12px rgba(0, 160, 235, .3),
+      0 0 21px rgba(0, 123, 220, .13),
+      inset 0 1px 0 rgba(245, 253, 255, .28),
+      inset 0 -1px 0 rgba(0, 0, 0, .5),
+      inset 0 0 11px rgba(0, 165, 235, .19);
+  }
+}
+
+@keyframes speciesIndexRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes suggestionCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scaleY(.88);
+  }
+  55% {
+    opacity: .85;
+    transform: translate3d(0, 4px, 0) scaleY(1.02);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scaleY(.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes speciesMarkerBreath {
+  0%,100% {
+    box-shadow:
+      0 0 5px 2px rgba(150, 230, 255, .95),
+      0 0 14px 4px rgba(0, 150, 255, .7),
+      0 0 30px 9px rgba(0, 120, 235, .34);
+  }
+  50% {
+    box-shadow:
+      0 0 8px 3px rgba(190, 242, 255, 1),
+      0 0 22px 7px rgba(0, 165, 255, .85),
+      0 0 46px 15px rgba(0, 125, 240, .5);
+  }
+}
+
+@keyframes speciesMarkerRipple {
+  0% {
+    opacity: .9;
+    transform: translate(-50%, -50%) scale(.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.6);
+  }
+}

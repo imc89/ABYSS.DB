@@ -1,0 +1,71 @@
+/* 3 -> El botón de idioma debe tener cursor_hover.cur */
+.language-toggle,
+#languageToggle {
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+}
+
+/* Cabecera transparente: buscador con acabado metálico y selector ES/EN. */
+.topbar {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: calc(18px + env(safe-area-inset-left, 0px));
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  height: 48px;
+  z-index: 5;
+  pointer-events: none;
+  background: transparent;
+}
+
+.language-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 62px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(170, 198, 212, .3);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(8, 20, 30, .88), rgba(2, 8, 14, .94));
+  color: #a9c4d0;
+  font: 600 .72rem/1 var(--font-ui);
+  letter-spacing: .13em;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(225, 242, 250, .07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.language-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .82;
+}
+
+.language-toggle:hover {
+  color: #e8f8ff;
+  border-color: rgba(105, 195, 238, .78);
+  background: linear-gradient(180deg, rgba(7, 31, 47, .94), rgba(2, 11, 20, .97));
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, .68),
+    0 0 12px rgba(0, 140, 240, .22),
+    inset 0 0 10px rgba(60, 175, 230, .09);
+}
+
+.language-toggle:focus-visible {
+  outline: 2px solid rgba(120, 205, 245, .88);
+  outline-offset: 3px;
+}

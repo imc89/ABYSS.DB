@@ -1,0 +1,444 @@
+/* Elementos interactivos generales usan cursor_hover.cur */
+button,
+input,
+select,
+textarea,
+label,
+[role="button"],
+a,
+.search-shell,
+.menu button,
+.menu-open-btn,
+.language-toggle,
+.search-mode-toggle button,
+.search-suggestion-item {
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+}
+
+/* 1.1 -> El botón seleccionado del menú debe tener cursor.cur */
+.menu button[aria-current="true"] {
+  cursor: url('../public/cursor/cursor.cur'), auto;
+}
+
+/* 1.2 -> Los botones no seleccionados del menú deben tener cursor_hover.cur */
+.menu button:not([aria-current="true"]) {
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+}
+
+.menu-wrap {
+  --neon: 0, 140, 240;
+  --neon-bright: 80, 195, 255;
+  --sx: 0px;
+  --sy: 14px;
+  --glow-int: 0.2;
+  position: fixed;
+  left: calc(18px + env(safe-area-inset-left, 0px));
+  top: 50%;
+  width: 224px;
+  transform: translateY(-50%);
+  z-index: 2;
+  transition: transform .45s cubic-bezier(.3, .8, .2, 1), opacity .35s ease;
+}
+
+.menu-logo {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  display: block;
+  width: 80%;
+  height: auto;
+  max-width: 80%;
+  padding: 4px;
+  border: 1px solid rgb(51, 114, 153);
+  border-radius: 22px;
+  transform: translateX(-50%);
+  object-fit: contain;
+  background: linear-gradient(180deg, rgba(3, 17, 29, .88), rgba(1, 6, 12, .94));
+  animation: menuLogoBlueGlow 7s ease-in-out infinite alternate;
+  pointer-events: auto;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition:
+    width .4s cubic-bezier(.3, .8, .2, 1),
+    max-width .4s cubic-bezier(.3, .8, .2, 1),
+    bottom .4s cubic-bezier(.3, .8, .2, 1),
+    padding .4s cubic-bezier(.3, .8, .2, 1),
+    border-radius .4s cubic-bezier(.3, .8, .2, 1);
+}
+
+.menu-wrap.has-zones-open .menu-logo,
+.menu-wrap:has(.group.open) .menu-logo {
+  width: 55%;
+  max-width: 140px;
+  bottom: calc(100% + 8px);
+  padding: 3.5px;
+  border-radius: 18px;
+}
+
+.menu-wrap.hidden {
+  transform: translate(calc(-100% - 48px), -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-backlight {
+  position: absolute;
+  inset: -42px;
+  border-radius: 64px;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), rgba(var(--neon-bright), calc(0.08 + var(--glow-int) * 0.12)), rgba(var(--neon), 0.03) 55%, transparent 85%);
+  filter: blur(32px);
+  transition: opacity .3s ease;
+}
+
+.menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 224px;
+  padding: 14px 12px;
+  gap: 2px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(145deg, rgba(220, 240, 250, .028) 0%, transparent 25%) padding-box,
+    linear-gradient(180deg, #02060b 0%, #01050c 52%, #020914 100%) padding-box,
+    linear-gradient(145deg, rgba(242, 248, 252, .42) 0%, rgba(135, 158, 174, .17) 16%, rgba(225, 235, 242, .28) 34%, rgba(74, 94, 110, .14) 58%, rgba(205, 220, 230, .3) 78%, rgba(106, 128, 145, .2) 100%) border-box;
+  box-shadow:
+    var(--sx) var(--sy) 36px rgba(0, 0, 0, .95),
+    calc(var(--sx) * 0.5) calc(var(--sy) * 0.5) 14px rgba(0, 0, 0, .88),
+    0 0 28px rgba(var(--neon), calc(0.07 + var(--glow-int) * 0.11)),
+    0 0 0 1px rgba(220, 232, 240, .055),
+    0 1px 0 rgba(245, 249, 252, .16),
+    inset 0 1px 0 rgba(245, 249, 252, .1),
+    inset 0 16px 28px rgba(0, 0, 0, .96),
+    inset 14px 0 22px rgba(0, 0, 0, .7),
+    inset -6px 0 14px rgba(0, 0, 0, .5),
+    inset 0 -4px 14px rgba(var(--neon), .08);
+  overflow: hidden;
+}
+
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(var(--glow-int) * 0.7);
+  transition: opacity .25s ease;
+  background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--neon-bright), .18), rgba(var(--neon), .04) 45%, transparent 75%);
+}
+
+.menu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(118px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .98) 0%, rgba(239, 247, 252, .78) 3.5%, rgba(190, 211, 224, .48) 11%, rgba(130, 158, 176, .16) 27%, rgba(115, 145, 164, 0) 58%),
+    linear-gradient(112deg, transparent 18%, rgba(238, 246, 250, .08) 43%, rgba(255, 255, 255, .24) 50%, rgba(205, 222, 232, .06) 57%, transparent 76%);
+  opacity: calc(.16 + var(--glow-int) * 1.08);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .18s ease, filter .18s ease;
+  filter: blur(.12px);
+}
+
+.menu-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 2px 4px;
+  margin-bottom: 5px;
+}
+
+.menu .toggle-btn {
+  width: auto;
+  padding: 6px 10px;
+  border-radius: 12px;
+  gap: 0;
+  color: #8fa6ad;
+  opacity: .8;
+}
+
+.menu .toggle-btn:hover {
+  opacity: 1;
+  color: #e0f4ff;
+}
+
+.menu .toggle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.menu-open-btn {
+  --neon: 0, 140, 240;
+  --neon-bright: 80, 195, 255;
+  position: fixed;
+  left: calc(18px + env(safe-area-inset-left, 0px));
+  top: 50%;
+  transform: translate(-16px, -50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--neon-bright), .9);
+  background: linear-gradient(180deg, #010409 0%, #020914 100%);
+  color: #9fc7d4;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, .9),
+    0 0 16px rgba(var(--neon), .55),
+    0 0 32px rgba(var(--neon), .25),
+    inset 0 0 12px rgba(var(--neon), .25);
+  transition: opacity .35s ease, transform .4s cubic-bezier(.3, .8, .2, 1), color .25s, box-shadow .3s ease;
+}
+
+.menu-open-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+  animation: buttonNeon 7s ease-in-out infinite;
+}
+
+.menu-open-btn.visible svg {
+  position: relative;
+  z-index: 1;
+}
+
+.menu-open-btn:hover {
+  color: #ffffff;
+  animation: menuOpenHoverNeon 7s ease-in-out infinite;
+  filter: brightness(1.12);
+}
+
+.menu-open-btn:hover svg {
+  animation: none;
+  filter: drop-shadow(0 0 5px rgba(220, 245, 255, .82)) drop-shadow(0 0 11px rgba(var(--neon-bright), .72));
+}
+
+.menu-open-btn:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .9);
+  outline-offset: 2px;
+}
+
+.menu-open-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu button {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: .94rem;
+  color: #8fa6ad;
+  border: 1.5px solid transparent;
+  text-align: left;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition:
+    color .25s,
+    background-color .25s,
+    text-shadow .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 18px;
+  letter-spacing: .015em;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0));
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(180, 230, 255, .1);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+.menu button:hover {
+  color: #e5f4ff;
+  border-color: rgba(145, 205, 230, .2);
+  background: linear-gradient(100deg, rgba(0, 105, 180, .2), rgba(0, 55, 105, .1));
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, .78),
+    inset 0 1px 0 rgba(210, 240, 255, .13),
+    0 0 12px rgba(var(--neon), .12);
+  text-shadow: 0 0 9px rgba(var(--neon-bright), .62);
+  animation: buttonNeon 7s ease-in-out infinite;
+}
+
+.menu button:active {
+  transform: none;
+}
+
+.menu button[aria-current="true"] {
+  color: #ffffff;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  text-shadow: 0 0 8px #fff, 0 0 16px rgba(var(--neon-bright), .9), 0 0 28px rgba(var(--neon), .7);
+}
+
+.menu button[aria-current="true"]:hover,
+.group.has-active .parent:hover {
+  border-color: transparent;
+  animation: none;
+}
+
+.menu button[aria-current="true"]:hover {
+  background: none;
+  box-shadow: none;
+}
+
+.menu button:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .9);
+  outline-offset: 1px;
+}
+
+.menu button svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .85;
+  transition: filter .3s, opacity .3s;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .95));
+}
+
+.menu button:hover svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(var(--neon-bright), .9)) drop-shadow(0 0 14px rgba(var(--neon), .7));
+}
+
+.menu button[aria-current="true"] svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px rgba(var(--neon-bright), .9)) drop-shadow(0 0 22px rgba(var(--neon), .9));
+}
+
+.menu .parent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.chev {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .3s ease;
+}
+
+.parent[aria-expanded="true"] .chev {
+  transform: rotate(-135deg) translate(-2px, 0);
+}
+
+.group.has-active .parent {
+  color: #eaf8ff;
+  text-shadow: 0 0 14px rgba(var(--neon-bright), .85);
+}
+
+.sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s ease;
+}
+
+.group.open .sub {
+  grid-template-rows: 1fr;
+}
+
+.sub-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-left: 24px;
+  padding-left: 6px;
+  border-left: 1px solid transparent;
+  border-image: linear-gradient(180deg, rgba(var(--neon-bright), .85), rgba(var(--neon), .1)) 1;
+  visibility: hidden;
+  transition: visibility 0s .35s;
+}
+
+.group.open .sub-inner {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.sub button {
+  font-size: .87rem;
+  padding: 8px 12px;
+  gap: 11px;
+  background: none;
+  box-shadow: none;
+}
+
+.sub button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(var(--neon-bright), var(--d, .85));
+  box-shadow: 0 0 10px rgba(var(--neon), var(--d, .85));
+  transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+
+.sub button[aria-current="true"]::before {
+  background: #ffffff;
+  transform: scale(1.35);
+  box-shadow: 0 0 6px #fff, 0 0 14px rgba(var(--neon-bright), .9), 0 0 26px rgba(var(--neon), .9);
+}
+
+.sub button:nth-child(1)::before {
+  --d: .9;
+}
+
+.sub button:nth-child(2)::before {
+  --d: .72;
+}
+
+.sub button:nth-child(3)::before {
+  --d: .55;
+}
+
+.sub button:nth-child(4)::before {
+  --d: .38;
+}
+
+.sub button:nth-child(5)::before {
+  --d: .24;
+}
+
+.spotlight-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}

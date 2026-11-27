@@ -1,0 +1,2029 @@
+.species-collection-card {
+  --card-edge: 51, 114, 153;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 248px;
+  margin: 0;
+  border: 1px solid rgba(var(--card-edge), .62);
+  border-radius: 22px;
+  background:
+    radial-gradient(340px circle at 50% -8%, rgba(0, 145, 225, .17), transparent 64%),
+    radial-gradient(240px circle at 100% 100%, rgba(0, 85, 145, .1), transparent 68%),
+    linear-gradient(145deg, rgba(205, 239, 250, .055), transparent 34%),
+    linear-gradient(180deg, rgba(3, 16, 27, .985), rgba(1, 5, 11, .995));
+  box-shadow:
+    0 13px 30px rgba(0, 0, 0, .64),
+    0 0 9px rgba(0, 110, 205, .12),
+    inset 0 1px 0 rgba(220, 246, 255, .12),
+    inset 0 -18px 26px rgba(0, 0, 0, .28);
+  animation: speciesCollectionGlow 7s ease-in-out infinite alternate;
+  transition: transform .34s cubic-bezier(.2, .75, .25, 1), filter .34s ease;
+}
+
+.species-collection-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse 80% 28% at 50% 0%, rgba(75, 190, 235, .12), transparent 78%),
+    linear-gradient(118deg, transparent 17%, rgba(220, 246, 255, .035) 48%, transparent 73%);
+}
+
+.species-collection-card::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  padding: 1px;
+  border-radius: 21px;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(220, 246, 255, .22), rgba(70, 130, 160, .045) 34%, rgba(110, 205, 235, .16) 72%, rgba(30, 80, 115, .08));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .72;
+}
+
+.species-collection-card>* {
+  position: relative;
+  z-index: 1;
+}
+
+.species-collection-card:hover,
+.species-collection-card:focus-within {
+  transform: translateY(-3px);
+  filter: brightness(1.07);
+}
+
+.species-collection-heading strong {
+  color: #d9f3fc;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(0, 165, 235, .42);
+}
+
+.species-collection-heading strong::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: #75e5ff;
+  box-shadow: 0 0 6px rgba(90, 215, 255, .9), 0 0 12px rgba(0, 145, 255, .62);
+  vertical-align: middle;
+}
+
+.species-collection-heading span {
+  padding: 4px 7px;
+  border: 1px solid rgba(105, 190, 225, .2);
+  border-radius: 999px;
+  background: rgba(0, 17, 29, .42);
+  color: rgba(160, 218, 238, .8);
+  font-size: .57rem;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+/* Una tarjeta por imagen de colección y listado clicable de sus especies. */
+.species-collection-visual {
+  position: relative;
+  display: block;
+  aspect-ratio: 689 / 709;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid rgb(51, 114, 153);
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(3, 17, 29, .9), rgba(1, 6, 12, .98));
+  box-shadow:
+    0 0 7px rgba(0, 123, 255, .24),
+    inset 0 0 7px rgba(0, 247, 255, .13),
+    0 3px 10px rgba(0, 0, 0, .48);
+  animation: menuLogoBlueGlow 7s ease-in-out infinite alternate;
+  transition: transform .38s cubic-bezier(.2, .75, .25, 1), filter .38s ease;
+}
+
+.species-collection-visual::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .02) 35%, rgba(0, 5, 10, .3) 100%);
+  border-radius: 5px;
+}
+
+.species-collection-visual img {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: .96;
+}
+
+.species-collection-visual[role="button"] {
+  display: block;
+  padding: 4px;
+  border: 1px solid rgb(51, 114, 153);
+  text-align: initial;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+}
+
+.species-collection-visual[role="button"]:focus-visible {
+  outline: 2px solid rgba(102, 220, 255, .85);
+  outline-offset: 4px;
+}
+
+.species-collection-visual[role="button"]:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.08);
+}
+
+.species-collection-visual .species-image-placeholder {
+  position: absolute;
+  inset: 4px;
+  z-index: 2;
+  border-radius: 5px;
+}
+
+.species-list-item {
+  --species-spot-x: 50%;
+  --species-spot-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 9px;
+  border: 1px solid rgba(82, 157, 190, .14);
+  border-radius: 8px;
+  background: linear-gradient(105deg, rgba(5, 24, 37, .78), rgba(2, 11, 19, .68));
+  color: #d9f1fb;
+  text-align: left;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  box-shadow: inset 0 1px 0 rgba(214, 244, 255, .035), 0 3px 9px rgba(0, 0, 0, .16);
+  transition: background .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+.species-list-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(125px circle at var(--species-spot-x) var(--species-spot-y), rgba(105, 210, 255, .22), rgba(0, 135, 215, .09) 42%, transparent 76%),
+    linear-gradient(105deg, rgba(0, 105, 180, .16), rgba(0, 55, 105, .07) 72%, transparent);
+  transition: opacity .25s ease;
+}
+
+.species-list-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(90px circle at var(--species-spot-x) var(--species-spot-y), rgba(235, 250, 255, .92), rgba(130, 215, 245, .38) 22%, transparent 62%),
+    linear-gradient(110deg, rgba(120, 215, 250, .38), rgba(45, 145, 205, .08) 55%, rgba(120, 215, 250, .2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+
+.species-list-item:last-child {
+  margin-bottom: 0;
+}
+
+.species-list-item>span:not(.suggestion-particles) {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.species-list-item .suggestion-particles {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.species-list-index {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid rgba(85, 177, 218, .28);
+  border-radius: 50%;
+  color: rgba(145, 211, 237, .86);
+  font-weight: 600;
+  font-size: .54rem;
+  letter-spacing: .05em;
+  background: linear-gradient(145deg, rgba(0, 90, 139, .28), rgba(0, 30, 53, .36));
+  box-shadow: inset 0 1px 0 rgba(220, 245, 255, .08), 0 0 8px rgba(0, 110, 175, .08);
+  transition: color .28s ease, border-color .28s ease, background .28s ease, box-shadow .28s ease;
+}
+
+.species-list-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.species-list-name {
+  color: #dceff7;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: .73rem;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  transition: color .28s ease, text-shadow .28s ease;
+}
+
+.species-list-latin {
+  color: rgba(130, 190, 215, .76);
+  font-family: var(--font-display);
+  font-size: .66rem;
+  font-style: italic;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  transition: color .28s ease, text-shadow .28s ease;
+}
+
+.species-list-arrow {
+  color: rgba(104, 194, 231, .62);
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  transition: color .28s ease, text-shadow .28s ease, opacity .28s ease;
+}
+
+.species-list-item:hover,
+.species-list-item:focus-visible {
+  transform: none;
+  border-color: rgba(115, 205, 240, .42);
+  background: linear-gradient(100deg, rgba(0, 105, 180, .25), rgba(0, 55, 105, .14));
+  color: #fff;
+  outline: none;
+  box-shadow:
+    0 3px 13px rgba(0, 0, 0, .62),
+    0 0 13px rgba(0, 145, 220, .18),
+    inset 0 1px 0 rgba(220, 245, 255, .1);
+  text-shadow: 0 0 8px rgba(115, 210, 250, .42);
+}
+
+.species-list-item:hover::before,
+.species-list-item:focus-visible::before,
+.species-list-item:hover::after,
+.species-list-item:focus-visible::after {
+  opacity: 1;
+}
+
+.species-list-item:hover .suggestion-particles i,
+.species-list-item:focus-visible .suggestion-particles i {
+  animation: suggestionParticleRise var(--duration) ease-out var(--delay) infinite;
+}
+
+.species-list-item:hover .species-list-index,
+.species-list-item:focus-visible .species-list-index {
+  border-color: rgba(112, 226, 255, .82);
+  color: #f0fcff;
+  background: linear-gradient(145deg, rgba(0, 126, 183, .46), rgba(0, 48, 82, .62));
+  box-shadow:
+    0 0 10px rgba(0, 165, 235, .34),
+    inset 0 0 9px rgba(0, 170, 240, .2),
+    inset 0 1px 0 rgba(235, 252, 255, .2);
+}
+
+.species-list-item:hover .species-list-name,
+.species-list-item:focus-visible .species-list-name {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(100, 210, 255, .44);
+}
+
+.species-list-item:hover .species-list-latin,
+.species-list-item:focus-visible .species-list-latin {
+  color: rgba(176, 226, 246, .96);
+  text-shadow: 0 0 8px rgba(45, 165, 220, .28);
+}
+
+.species-list-item:hover .species-list-arrow,
+.species-list-item:focus-visible .species-list-arrow {
+  color: #c9f3ff;
+  text-shadow: 0 0 7px rgba(100, 220, 255, .9), 0 0 15px rgba(0, 145, 220, .68);
+}
+
+.species-list-item:active {
+  background: linear-gradient(105deg, rgba(0, 83, 132, .48), rgba(2, 18, 30, .94));
+  box-shadow: inset 0 0 18px rgba(0, 155, 225, .2), 0 0 9px rgba(0, 145, 220, .22);
+}
+
+/* Ficha de colección: imagen completa a la izquierda y especies a la derecha. */
+.species-collection-detail-card {
+  --collection-glow: 0 0 18px rgba(0, 132, 255, .18);
+  display: grid;
+  grid-template-columns: minmax(220px, .88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: 22px;
+  padding: 18px;
+  border: 1px solid rgba(85, 165, 198, .34);
+  border-radius: 20px;
+  background:
+    radial-gradient(420px circle at 18% 8%, rgba(0, 135, 210, .12), transparent 62%),
+    linear-gradient(145deg, rgba(205, 239, 250, .035), transparent 38%),
+    linear-gradient(180deg, rgba(3, 14, 23, .97), rgba(1, 5, 10, .99));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .62), var(--collection-glow), inset 0 1px 0 rgba(210, 240, 250, .08);
+}
+
+.species-collection-detail-media {
+  position: sticky;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 300px;
+  aspect-ratio: 689 / 709;
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid rgb(51, 114, 153);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(0, 137, 205, .2), transparent 68%),
+    linear-gradient(145deg, #061824, #01060c 76%);
+  box-shadow:
+    0 0 8px rgba(0, 123, 255, .2),
+    inset 0 0 10px rgba(0, 170, 255, .11),
+    0 8px 22px rgba(0, 0, 0, .4);
+  animation: menuLogoBlueGlow 7s ease-in-out infinite alternate;
+}
+
+.species-collection-detail-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 5px;
+  filter: saturate(.9) contrast(1.06);
+}
+
+.species-collection-detail-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.species-collection-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(105, 190, 220, .22);
+}
+
+.species-collection-detail-heading strong {
+  color: #e0f6ff;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(0, 165, 235, .38);
+}
+
+.species-collection-detail-heading span {
+  flex: none;
+  padding: 5px 8px;
+  border: 1px solid rgba(105, 190, 225, .24);
+  border-radius: 999px;
+  background: rgba(0, 17, 29, .48);
+  color: rgba(160, 218, 238, .82);
+  font-weight: 500;
+  font-size: .64rem;
+  letter-spacing: .05em;
+}
+
+.species-collection-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.species-collection-detail-list .species-list-item {
+  min-height: 58px;
+  padding: 10px 12px;
+}
+
+/* ---------- Lista con scroll: la card no crece aunque haya muchas especies ---------- */
+.species-collection-detail-copy > :not(.species-collection-detail-list) {
+  flex: none;
+}
+
+.species-collection-detail-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  /* Aire para el brillo de las filas y para que la barra no pise el contenido */
+  padding: 3px 8px 6px 3px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(102, 220, 255, .42) rgba(0, 17, 29, .5);
+}
+
+.species-collection-detail-list > .species-list-item {
+  flex: none;
+}
+
+.species-collection-detail-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.species-collection-detail-list::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(0, 17, 29, .5);
+}
+
+.species-collection-detail-list::-webkit-scrollbar-thumb {
+  border: 1px solid rgba(0, 12, 20, .8);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(102, 220, 255, .55), rgba(0, 130, 205, .42));
+}
+
+.species-collection-detail-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(150, 236, 255, .8), rgba(0, 150, 230, .6));
+}
+
+/* ---------- Indicador de «hay más abajo» (visible solo si la lista tiene scroll) ---------- */
+.species-collection-detail-copy {
+  position: relative;
+}
+
+.species-collection-detail-more {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border: 1.5px solid rgba(102, 224, 255, .85);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #04192a, #010a14);
+  color: #cdf3ff;
+  box-shadow:
+    0 0 0 3px rgba(1, 6, 12, .75),
+    0 4px 10px rgba(0, 0, 0, .8),
+    0 0 14px rgba(0, 150, 235, .6),
+    0 0 28px rgba(0, 130, 220, .3),
+    inset 0 0 8px rgba(0, 150, 235, .3);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.species-collection-detail-more svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(102, 224, 255, .95));
+}
+
+.species-collection-detail-more.is-visible {
+  opacity: 1;
+  transform: none;
+  animation: collectionMoreBob 2.4s ease-in-out infinite, collectionMoreGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes collectionMoreBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes collectionMoreGlow {
+  0%,
+  100% {
+    border-color: rgba(102, 224, 255, .85);
+    box-shadow:
+      0 0 0 3px rgba(1, 6, 12, .75),
+      0 4px 10px rgba(0, 0, 0, .8),
+      0 0 14px rgba(0, 150, 235, .6),
+      0 0 28px rgba(0, 130, 220, .3),
+      inset 0 0 8px rgba(0, 150, 235, .3);
+  }
+  50% {
+    border-color: rgba(160, 238, 255, 1);
+    box-shadow:
+      0 0 0 3px rgba(1, 6, 12, .75),
+      0 4px 10px rgba(0, 0, 0, .8),
+      0 0 20px rgba(40, 175, 255, .9),
+      0 0 40px rgba(0, 140, 235, .5),
+      inset 0 0 11px rgba(40, 175, 255, .45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .species-collection-detail-more.is-visible {
+    animation: none;
+  }
+}
+
+/* Escritorio (dos columnas): la altura la marca la imagen; la columna de texto se
+   ajusta a ella (altura 0 + min-height 100%) y es la lista la que desplaza. */
+@media (min-width: 769px) {
+  .species-collection-detail-copy {
+    align-self: stretch;
+    height: 0;
+    min-height: 100%;
+  }
+}
+
+/* Móvil (una columna): tope de altura propio para que la lista no alargue la card. */
+@media (max-width: 768px) {
+  .species-collection-detail-list {
+    flex: 0 1 auto;
+    max-height: clamp(240px, 52dvh, 460px);
+  }
+}
+
+.species-collection-card {
+  display: flex;
+  flex-direction: column;
+  height: 232px;
+  min-height: 232px;
+  overflow: visible;
+  z-index: 1;
+}
+
+.species-collection-card.is-list-open {
+  z-index: 40;
+  filter: brightness(1.05);
+  border-color: rgba(105, 215, 255, .68);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, .76),
+    0 0 18px rgba(0, 140, 240, .24),
+    inset 0 1px 0 rgba(220, 246, 255, .16);
+}
+
+.species-collection-visual {
+  flex: 0 0 154px;
+  width: 150px;
+  height: 154px;
+  min-height: 154px;
+  margin: 12px auto 8px;
+}
+
+.species-collection-body {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  margin-top: auto;
+}
+
+.species-collection-heading {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  width: calc(100% + 22px);
+  min-width: 0;
+  margin: 0 -11px;
+  border: 0;
+  border-top: 1px solid rgba(110, 190, 220, .24);
+  border-radius: 0 0 20px 20px;
+  background: linear-gradient(100deg, rgba(0, 112, 180, .2), rgba(0, 43, 72, .12) 58%, rgba(0, 20, 35, .08));
+  box-shadow: inset 0 1px 0 rgba(220, 246, 255, .055), 0 5px 12px rgba(0, 0, 0, .13);
+  color: #d9f3fc;
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition: background .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.species-collection-heading:focus-visible {
+  outline: 2px solid rgba(105, 205, 240, .72) !important;
+  outline-offset: 3px !important;
+}
+
+.species-collection-heading:hover {
+  border-top-color: rgba(115, 220, 255, .62);
+  background: linear-gradient(100deg, rgba(0, 125, 205, .3), rgba(0, 61, 105, .2) 58%, rgba(0, 25, 44, .12));
+  box-shadow: inset 0 1px 0 rgba(235, 250, 255, .12), 0 0 13px rgba(0, 145, 220, .14);
+}
+
+.species-collection-heading strong {
+  min-width: 0;
+  flex: 1 1 auto;
+  font-weight: 600;
+  font-size: .61rem;
+  letter-spacing: .105em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.species-collection-heading .species-collection-count {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  border: 1px solid rgba(105, 190, 225, .2);
+  border-radius: 999px;
+  background: rgba(0, 17, 29, .42);
+  color: rgba(160, 218, 238, .8);
+  font-weight: 500;
+  font-size: .54rem;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+
+.species-collection-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: top center;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(95, 185, 220, .42) transparent;
+}
+
+.species-collection-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(120, 225, 255, .7), transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.species-collection-card.is-list-open .species-collection-list {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.species-collection-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.species-collection-list::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(95, 185, 220, .4);
+}
+
+.species-collection-list .species-list-item {
+  flex: 0 0 auto;
+}
+
+.species-collection-heading:hover .species-collection-chevron::before,
+.species-collection-heading:focus-visible .species-collection-chevron::before {
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, .95), 0 0 12px rgba(89, 220, 255, .85);
+}
+
+.species-collection-card.is-list-open .species-collection-heading .species-collection-chevron::before {
+  content: "OCULTAR";
+}
+
+/* ================================================================
+   BOTÓN DE DESPLIEGUE DE COLECCIÓN — CTA ABISAL
+   Control tipo píldora con etiqueta + indicador direccional.
+   Su geometría es fija: el hover solo modifica luz, color y contraste.
+   ================================================================ */
+.species-collection-heading .species-collection-chevron {
+  isolation: isolate;
+  gap: 8px;
+}
+
+/* Etiqueta visible: deja claro que se trata de una acción, no de un icono decorativo. */
+.species-collection-heading .species-collection-chevron::before {
+  letter-spacing: .095em;
+  white-space: nowrap;
+  text-shadow: 0 0 7px rgba(116, 225, 255, .58);
+}
+
+.species-collection-heading:active .species-collection-chevron {
+  filter: brightness(1.2);
+}
+
+html[lang="en"] .species-collection-heading .species-collection-chevron::before {
+  content: "VIEW SPECIES";
+}
+
+html[lang="en"] .species-collection-card.is-list-open .species-collection-heading .species-collection-chevron::before {
+  content: "HIDE";
+}
+
+/* DESPLEGABLE DE COLECCIÓN — indicador convencional y discreto.
+   La cabecera completa sigue siendo el control interactivo; este span
+   solo representa visualmente el estado abierto/cerrado. */
+.species-collection-heading .species-collection-chevron {
+  place-items: center;
+  font: 400 16px/1 Arial, Helvetica, sans-serif;
+}
+
+/* Elimina las etiquetas/figuras añadidas por versiones CTA anteriores:
+   queda únicamente el chevron real del span (⌄). */
+.species-collection-heading .species-collection-chevron::before,
+.species-collection-heading .species-collection-chevron::after {
+  content: none !important;
+  display: none !important;
+}
+
+.species-collection-heading:hover .species-collection-chevron,
+.species-collection-heading:focus-visible .species-collection-chevron {
+  filter: none;
+  animation: none;
+}
+
+.species-collection-card.is-list-open .species-collection-heading .species-collection-chevron {
+  transform: rotate(180deg);
+  animation: none;
+  border-color: rgba(113, 211, 242, .78) !important;
+  background: linear-gradient(180deg, rgba(5, 72, 103, .97), rgba(2, 27, 46, .99)) !important;
+  color: #f1fcff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(240, 252, 255, .17),
+    0 0 9px rgba(0, 155, 220, .28),
+    0 2px 6px rgba(0, 0, 0, .34) !important;
+}
+
+.species-collection-heading .species-collection-chevron::before {
+  inset: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font: 400 17px/1 Arial, Helvetica, sans-serif !important;
+  text-indent: 0 !important;
+  filter: none;
+}
+
+/* ================================================================
+   CHEVRON DE COLECCIÓN — control de desplegable reconstruido
+   Indicador sencillo, centrado y estable; la cabecera completa sigue
+   siendo el botón interactivo. No altera la geometría al hacer hover.
+   ================================================================ */
+.species-collection-heading .species-collection-chevron {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  margin: 0 0 0 4px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  border: 1px solid rgba(111, 190, 218, .32) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, rgba(8, 29, 44, .94), rgba(2, 13, 23, .98)) !important;
+  color: rgba(168, 220, 240, .9) !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  text-align: center !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(230, 248, 255, .09), 0 2px 6px rgba(0, 0, 0, .28) !important;
+  filter: none !important;
+  transform: none !important;
+  animation: none !important;
+  transition: border-color .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease !important;
+}
+
+/* El símbolo se dibuja con CSS para evitar problemas de línea base. */
+.species-collection-heading .species-collection-chevron::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  display: block !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-right: 1.8px solid currentColor !important;
+  border-bottom: 1.8px solid currentColor !important;
+  border-radius: 0 0 1px 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  transform: translate(-50%, -68%) rotate(45deg) !important;
+  transform-origin: center !important;
+  transition: transform .22s cubic-bezier(.2, .75, .25, 1), filter .2s ease !important;
+  pointer-events: none !important;
+}
+
+.species-collection-heading .species-collection-chevron::after {
+  content: none !important;
+  display: none !important;
+}
+
+.species-collection-heading:hover .species-collection-chevron,
+.species-collection-heading:focus-visible .species-collection-chevron {
+  border-color: rgba(112, 211, 242, .72) !important;
+  background: linear-gradient(180deg, rgba(7, 55, 78, .96), rgba(2, 23, 39, .99)) !important;
+  color: #e9fbff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(236, 251, 255, .16),
+    0 0 8px rgba(0, 155, 220, .24),
+    0 2px 6px rgba(0, 0, 0, .34) !important;
+}
+
+.species-collection-heading:hover .species-collection-chevron::before,
+.species-collection-heading:focus-visible .species-collection-chevron::before {
+  filter: drop-shadow(0 0 3px rgba(230, 250, 255, .7)) !important;
+}
+
+.species-collection-card.is-list-open .species-collection-heading .species-collection-chevron::before {
+  transform: translate(-50%, -32%) rotate(225deg) !important;
+}
+
+.species-collection-heading:active .species-collection-chevron {
+  background: linear-gradient(180deg, rgba(4, 64, 91, .98), rgba(1, 19, 33, .99)) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .38), 0 0 6px rgba(0, 155, 220, .24) !important;
+}
+
+/* ==========================================================================
+   MARCADOR DE ESPECIE — bolita azul brillante sobre la imagen de la colección
+   Aparece al pasar el cursor (o enfocar) el nombre de una especie y se desliza
+   tras un haz de luz que viaja desde el nombre; dos ondas de sonar parten de ella.
+   ========================================================================== */
+.species-image-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left .42s cubic-bezier(.2, .75, .25, 1),
+    top .42s cubic-bezier(.2, .75, .25, 1),
+    opacity .25s ease;
+}
+
+.species-image-marker.is-visible {
+  opacity: 1;
+}
+
+/* Núcleo luminoso */
+.species-image-marker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff 0 14%, #b4eeff 32%, #22adff 64%, #0068d6 100%);
+  box-shadow:
+    0 0 5px 2px rgba(150, 230, 255, .95),
+    0 0 14px 4px rgba(0, 150, 255, .7),
+    0 0 30px 9px rgba(0, 120, 235, .34);
+  transform: translate(-50%, -50%) scale(.25);
+  transition: transform .38s cubic-bezier(.3, 1.5, .5, 1);
+}
+
+.species-image-marker.is-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+  animation: speciesMarkerBreath 2.4s ease-in-out infinite;
+}
+
+/* Ondas */
+.species-image-marker::after,
+.species-image-marker i {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(130, 225, 255, .9);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.7);
+}
+
+.species-image-marker.is-visible::after {
+  animation: speciesMarkerRipple 2s ease-out infinite;
+}
+
+.species-image-marker.is-visible i {
+  animation: speciesMarkerRipple 2s ease-out 1s infinite;
+}
+
+/* Herramienta opcional ?speciecoord */
+.species-collection-detail-media.is-marker-picker {
+  cursor: crosshair;
+}
+
+.species-marker-readout {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 6px 6px 11px;
+  border-radius: 12px;
+  cursor: default;
+  border: 1px solid rgba(var(--neon-bright), .4);
+  background: linear-gradient(180deg, rgba(4, 14, 22, .94), rgba(1, 6, 11, .96));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(220, 240, 250, .07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.species-marker-readout code {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #bfeaff;
+  font: 600 .72rem/1 var(--font-ui);
+  letter-spacing: .04em;
+}
+
+.species-marker-actions {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.species-marker-actions .species-marker-copy {
+  border-radius: 9px 0 0 9px;
+}
+
+.species-marker-actions .species-marker-toggle {
+  height: auto;
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+}
+
+.species-marker-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--neon-bright), .4);
+  background: rgba(2, 15, 24, .76);
+  color: #9fd8ee;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition: color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.species-marker-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.species-marker-toggle:hover {
+  color: #fff;
+  border-color: rgba(var(--neon-bright), .9);
+  box-shadow: 0 0 12px rgba(var(--neon-bright), .4);
+}
+
+.species-marker-toggle:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .9);
+  outline-offset: 2px;
+}
+
+/* Panel plegado: solo queda el botón, en la esquina inferior derecha */
+.species-marker-readout.is-collapsed {
+  left: auto;
+  padding: 4px;
+  gap: 0;
+}
+
+.species-marker-readout.is-collapsed .species-marker-actions .species-marker-toggle {
+  border-left: 1px solid rgba(var(--neon-bright), .4);
+  border-radius: 9px;
+}
+
+.species-marker-readout.is-collapsed code,
+.species-marker-readout.is-collapsed .species-marker-copy {
+  display: none;
+}
+
+.species-marker-copy {
+  flex: none;
+  padding: 8px 13px;
+  border: 1px solid rgba(var(--neon-bright), .55);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(34, 83, 108, .62), rgba(6, 30, 46, .84));
+  color: #e2f5fc;
+  font: 600 .68rem/1 var(--font-ui);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  box-shadow: 0 0 10px rgba(var(--neon), .3), inset 0 1px 0 rgba(225, 245, 255, .14);
+  transition: color .22s ease, border-color .22s ease, box-shadow .22s ease, opacity .22s ease;
+}
+
+.species-marker-copy:hover:not(:disabled) {
+  color: #fff;
+  border-color: rgba(var(--neon-bright), .9);
+  box-shadow: 0 0 16px rgba(var(--neon-bright), .45), inset 0 0 10px rgba(0, 145, 220, .18);
+  text-shadow: 0 0 8px rgba(var(--neon-bright), .7);
+}
+
+.species-marker-copy:disabled {
+  opacity: .4;
+  cursor: url('../public/cursor/cursor.cur'), auto;
+}
+
+.species-marker-copy.is-copied {
+  color: #fff;
+  border-color: rgba(130, 235, 255, .95);
+  animation: buttonNeon 1.4s ease-in-out;
+}
+
+.species-marker-copy:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .9);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .species-image-marker {
+    transition: opacity .2s ease;
+  }
+
+  .species-image-marker::before {
+    transition: none;
+    animation: none !important;
+  }
+
+  .species-image-marker.is-visible::after,
+  .species-image-marker.is-visible i {
+    animation: none;
+  }
+
+}
+
+/* Lienzo del haz de luz: cruza la pantalla del nombre al marcador sin bloquear el ratón */
+#speciesBeamCanvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  display: block;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* ==========================================================================
+   TARJETAS DE COLECCIÓN — imagen más grande y desplegable mejorado
+   No se añade ningún dato: solo la imagen, la cabecera "Especies" y la lista.
+   ========================================================================== */
+@keyframes scEmerge {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.95);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.species-collection-card.sc-reveal {
+  animation:
+    scEmerge .6s cubic-bezier(.2, .7, .2, 1) backwards,
+    speciesCollectionGlow 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 60ms), 0s;
+}
+
+/* ---------- Imagen más grande: ocupa todo el hueco sobre la cabecera ---------- */
+.species-collection-card .species-collection-visual,
+.species-collection-card .species-collection-visual[role="button"] {
+  flex: 1 1 auto;
+  width: calc(100% - 14px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 7px 7px 6px;
+  padding: 3px;
+  border-radius: 14px;
+}
+
+.species-collection-card .species-collection-visual::after {
+  border-radius: 11px;
+}
+
+.species-collection-visual img {
+  border-radius: 11px;
+  filter: saturate(.9) contrast(1.05);
+  transition: transform .6s cubic-bezier(.2, .75, .25, 1), filter .4s ease;
+}
+
+.species-collection-card:hover .species-collection-visual img,
+.species-collection-card:focus-within .species-collection-visual img {
+  transform: scale(1.05);
+  filter: saturate(1.02) contrast(1.07);
+}
+
+.species-collection-card .species-collection-visual[role="button"]:hover {
+  transform: none;
+  filter: brightness(1.05);
+}
+
+/* Cabecera más baja y pegada al borde para ganar altura de imagen */
+.species-collection-body {
+  padding: 0 11px 0;
+}
+
+.species-collection-heading {
+  min-height: 38px;
+  padding: 7px 10px;
+}
+
+/* ---------- Desplegable ---------- */
+.species-collection-card.is-list-open .species-collection-heading {
+  border-top-color: rgba(125, 225, 255, .7);
+  background: linear-gradient(100deg, rgba(0, 140, 220, .34), rgba(0, 70, 120, .2) 58%, rgba(0, 30, 50, .12));
+  box-shadow: inset 0 1px 0 rgba(235, 250, 255, .14), 0 0 16px rgba(0, 150, 230, .2);
+}
+
+.species-collection-list {
+  top: calc(100% + 8px);
+  gap: 4px;
+  max-height: min(300px, 46vh);
+  padding: 8px;
+  border: 1px solid rgba(110, 200, 235, .38);
+  border-radius: 16px;
+  background:
+    radial-gradient(230px circle at 50% 0%, rgba(0, 145, 225, .2), transparent 72%),
+    linear-gradient(180deg, rgba(4, 18, 30, .985), rgba(1, 7, 13, .995));
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, .82),
+    0 0 20px rgba(0, 135, 225, .2),
+    inset 0 1px 0 rgba(220, 246, 255, .1);
+  opacity: 0;
+  filter: none;
+  transform: translateY(-6px);
+  clip-path: inset(0 0 100% 0 round 16px);
+  transition:
+    clip-path .45s cubic-bezier(.22, 1, .3, 1),
+    opacity .25s ease,
+    transform .45s cubic-bezier(.22, 1, .3, 1),
+    border-color .28s ease,
+    box-shadow .32s ease,
+    visibility 0s linear .45s;
+}
+
+.species-collection-card.is-list-open .species-collection-list {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  clip-path: inset(-40px -40px -40px -40px);
+  border-color: rgba(120, 215, 250, .55);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, .86),
+    0 0 26px rgba(0, 150, 235, .26),
+    inset 0 1px 0 rgba(220, 246, 255, .14);
+  transition:
+    clip-path .45s cubic-bezier(.22, 1, .3, 1),
+    opacity .25s ease,
+    transform .45s cubic-bezier(.22, 1, .3, 1),
+    border-color .28s ease,
+    box-shadow .32s ease,
+    visibility 0s;
+}
+
+/* Filas: más amplias, entran deslizándose desde la izquierda */
+.species-collection-list .species-list-item {
+  min-height: 46px;
+  padding: 7px 10px 7px 9px;
+  border-radius: 11px;
+  grid-template-columns: 24px minmax(0, 1fr) 16px;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity .32s cubic-bezier(.2, .8, .25, 1),
+    transform .32s cubic-bezier(.2, .8, .25, 1),
+    background .3s ease,
+    border-color .3s ease,
+    color .3s ease,
+    box-shadow .3s ease;
+}
+
+.species-collection-card.is-list-open .species-collection-list .species-list-item {
+  opacity: 1;
+  transform: none;
+}
+
+.species-collection-card.is-list-open .species-collection-list .species-list-item:nth-child(1) {
+  transition-delay: .06s;
+}
+
+.species-collection-card.is-list-open .species-collection-list .species-list-item:nth-child(2) {
+  transition-delay: .11s;
+}
+
+.species-collection-card.is-list-open .species-collection-list .species-list-item:nth-child(3) {
+  transition-delay: .16s;
+}
+
+.species-collection-card.is-list-open .species-collection-list .species-list-item:nth-child(4) {
+  transition-delay: .21s;
+}
+
+.species-collection-card.is-list-open .species-collection-list .species-list-item:nth-child(5) {
+  transition-delay: .26s;
+}
+
+.species-collection-card.is-list-open .species-collection-list .species-list-item:nth-child(n+6) {
+  transition-delay: .3s;
+}
+
+/* Tras la entrada, el hover responde sin retraso */
+.species-collection-card.is-list-open .species-collection-list .species-list-item:hover,
+.species-collection-card.is-list-open .species-collection-list .species-list-item:focus-visible {
+  transition-delay: 0s;
+}
+
+.species-collection-list .species-list-item:hover,
+.species-collection-list .species-list-item:focus-visible {
+  box-shadow:
+    inset 3px 0 0 rgba(115, 215, 255, .95),
+    0 3px 13px rgba(0, 0, 0, .62),
+    0 0 13px rgba(0, 145, 220, .18);
+}
+
+.species-collection-list .species-list-arrow {
+  transition: transform .28s cubic-bezier(.2, .8, .25, 1), color .28s ease, text-shadow .28s ease;
+}
+
+.species-collection-list .species-list-item:hover .species-list-arrow,
+.species-collection-list .species-list-item:focus-visible .species-list-arrow {
+  transform: translateX(3px);
+}
+
+.species-collection-list .species-list-item:active {
+  transform: scale(.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .species-collection-card.sc-reveal {
+    animation: speciesCollectionGlow 7s ease-in-out infinite alternate;
+  }
+
+  .species-collection-list,
+  .species-collection-card.is-list-open .species-collection-list {
+    clip-path: none;
+    transition: opacity .15s ease, visibility 0s;
+  }
+
+  .species-collection-list .species-list-item {
+    transform: none;
+    transition: opacity .15s ease;
+  }
+
+  .species-collection-visual img {
+    transition: none;
+  }
+
+}
+
+/* ==========================================================================
+   DESCRIPCIÓN DE COLECCIÓN — capa que se abre dentro de la propia
+   species-collection-detail-card (js/collection-info.js). No empuja ni
+   sustituye contenido: cubre la card con la descripción y un botón de cierre.
+   ========================================================================== */
+@keyframes ciTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.species-collection-detail-card.ci-card {
+  position: relative;
+}
+
+.ci-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.ci-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid rgba(104, 180, 211, .3);
+  border-radius: 13px;
+  background: linear-gradient(100deg, rgba(0, 105, 180, .16), rgba(2, 15, 24, .82) 62%);
+  color: rgba(190, 230, 246, .94);
+  font: 600 .72rem/1 var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(220, 246, 255, .07);
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition:
+    color .25s ease,
+    border-color .28s ease,
+    background .28s ease,
+    box-shadow .3s ease,
+    transform .14s ease;
+}
+
+.ci-toggle svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(var(--neon-bright), .7));
+}
+
+.ci-toggle-label {
+  flex: 1;
+  min-width: 0;
+  text-shadow: 0 0 10px rgba(var(--neon-bright), .35);
+}
+
+.ci-toggle-chev {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(111, 190, 218, .32);
+  background: linear-gradient(180deg, rgba(8, 29, 44, .94), rgba(2, 13, 23, .98));
+  box-shadow: inset 0 1px 0 rgba(230, 248, 255, .09);
+  transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.ci-toggle-chev::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: translate(-68%, -50%) rotate(-45deg);
+}
+
+.ci-toggle:hover,
+.ci-toggle:focus-visible {
+  color: #fff;
+  border-color: rgba(115, 215, 250, .78);
+  background: linear-gradient(100deg, rgba(0, 125, 205, .28), rgba(3, 26, 42, .9) 62%);
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, .6),
+    0 0 14px rgba(0, 145, 220, .22),
+    inset 0 1px 0 rgba(235, 250, 255, .13);
+}
+
+.ci-toggle:hover .ci-toggle-chev,
+.ci-toggle:focus-visible .ci-toggle-chev {
+  border-color: rgba(112, 211, 242, .72);
+  background: linear-gradient(180deg, rgba(7, 55, 78, .96), rgba(2, 23, 39, .99));
+  box-shadow: inset 0 1px 0 rgba(236, 251, 255, .16), 0 0 8px rgba(0, 155, 220, .26);
+}
+
+.ci-toggle:focus-visible {
+  outline: 2px solid rgba(105, 205, 240, .75);
+  outline-offset: 3px;
+}
+
+.ci-toggle:active {
+  transform: scale(.99);
+}
+
+/* Capa dentro de la card */
+@keyframes ciRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(.6);
+  }
+  14% {
+    opacity: .8;
+  }
+  82% {
+    opacity: .35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), -118%, 0) scale(.2);
+  }
+}
+
+.ci-overlay {
+  --neon: 0, 140, 240;
+  --neon-bright: 80, 195, 255;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 22px clamp(16px, 3vw, 30px) 16px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(var(--neon-bright), .5);
+  background:
+    radial-gradient(520px circle at 12% -6%, rgba(0, 140, 220, .24), transparent 62%),
+    radial-gradient(420px circle at 100% 108%, rgba(0, 85, 150, .2), transparent 66%),
+    linear-gradient(180deg, rgba(2, 10, 17, .975), rgba(1, 4, 9, .99));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 30px rgba(var(--neon), .14), inset 0 1px 0 rgba(220, 246, 255, .1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(.985);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .3, 1), visibility 0s linear .5s;
+}
+
+.species-collection-detail-card.ci-desc-open .ci-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .3, 1), visibility 0s;
+  animation: neon 8s ease-in-out .6s infinite;
+}
+
+/* Esquinas de visor que se abren al aparecer */
+.ci-overlay::before {
+  --c: rgba(var(--neon-bright), .85);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--c), var(--c)) top left/20px 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left/1.5px 20px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right/20px 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right/1.5px 20px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left/20px 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left/1.5px 20px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right/20px 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right/1.5px 20px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(var(--neon-bright), .7));
+  transition: inset .6s cubic-bezier(.2, .75, .25, 1) .25s, opacity .4s ease .25s;
+}
+
+.species-collection-detail-card.ci-desc-open .ci-overlay::before {
+  inset: 8px;
+  opacity: 1;
+}
+
+/* Polvo luminoso que asciende por detrás del texto */
+.ci-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ci-bubbles i {
+  position: absolute;
+  left: var(--x);
+  bottom: -8px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  opacity: 0;
+  background: rgba(210, 245, 255, .95);
+  box-shadow: 0 0 4px 1px rgba(125, 220, 255, .8), 0 0 10px 2px rgba(0, 145, 230, .45);
+}
+
+.species-collection-detail-card.ci-desc-open .ci-bubbles i {
+  animation: ciRise var(--dur) linear var(--delay) infinite;
+}
+
+.ci-sheet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 780px;
+  min-height: 0;
+}
+
+/* Cabecera con subrayado luminoso */
+.ci-sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 14px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .4s ease .12s, transform .5s cubic-bezier(.2, .7, .2, 1) .12s;
+}
+
+.ci-sheet-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(var(--neon-bright), .95), rgba(var(--neon), .25) 55%, transparent);
+  box-shadow: 0 0 10px rgba(var(--neon), .6);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .8s cubic-bezier(.2, .75, .25, 1) .3s;
+}
+
+.species-collection-detail-card.ci-desc-open .ci-sheet-head {
+  opacity: 1;
+  transform: none;
+}
+
+.species-collection-detail-card.ci-desc-open .ci-sheet-head::after {
+  transform: scaleX(1);
+}
+
+.ci-sheet-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #e8f7fd;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1.1;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 22px rgba(var(--neon), .5), 0 2px 3px rgba(0, 0, 0, .8);
+}
+
+.ci-sheet-title svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #6aa9c7;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(var(--neon-bright), .8));
+}
+
+.ci-title-text {
+  font-weight: inherit;
+}
+
+.ci-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--neon-bright), .85);
+  background: linear-gradient(180deg, #010409, #020914);
+  color: #9fc7d4;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, .8),
+    0 0 12px rgba(var(--neon), .45),
+    inset 0 0 8px rgba(var(--neon), .2);
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition: color .25s ease, transform .35s cubic-bezier(.3, .8, .2, 1);
+}
+
+.ci-close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ci-close:hover,
+.ci-close:focus-visible {
+  color: #fff;
+  transform: rotate(90deg);
+  animation: buttonNeon 4s ease-in-out infinite;
+}
+
+.ci-close:focus-visible {
+  outline: 2px solid rgba(105, 205, 240, .8);
+  outline-offset: 3px;
+}
+
+/* Cuerpo: raíl de progreso + texto */
+.ci-body {
+  --p: 0;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.ci-rail {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(120, 175, 200, .16);
+}
+
+.ci-rail i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--p) * 100%);
+  min-height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(var(--neon), .35), rgba(var(--neon-bright), .95));
+  box-shadow: 0 0 10px rgba(var(--neon), .7);
+  transition: height .12s linear;
+}
+
+.ci-rail i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #dff7ff;
+  box-shadow: 0 0 6px 2px rgba(150, 230, 255, .9), 0 0 14px 4px rgba(0, 150, 255, .6);
+}
+
+.ci-text {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 12px 10px 22px;
+  outline: none;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 12px, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(transparent 0, #000 12px, #000 calc(100% - 26px), transparent 100%);
+}
+
+.ci-text::-webkit-scrollbar {
+  display: none;
+}
+
+.ci-text p {
+  position: relative;
+  margin: 0 0 18px;
+  color: #b2ced9;
+  font-size: .95rem;
+  line-height: 1.84;
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: auto;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(3px);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1), filter .55s ease;
+}
+
+.species-collection-detail-card.ci-desc-open .ci-text p {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: calc(.3s + var(--i, 0) * .16s);
+}
+
+/* Letra capital luminosa */
+.ci-text p:first-child::first-letter {
+  float: left;
+  margin: .06em .12em 0 0;
+  color: #eefaff;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 3.2em;
+  line-height: .82;
+  text-shadow: 0 0 18px rgba(var(--neon-bright), .85), 0 0 36px rgba(var(--neon), .5);
+}
+
+/* Separador entre párrafos */
+.ci-text p+p {
+  padding-top: 18px;
+}
+
+.ci-text p+p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(160px, 40%);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--neon-bright), .7), rgba(var(--neon), .1), transparent);
+  box-shadow: 0 0 8px rgba(var(--neon), .45);
+}
+
+.ci-overlay.is-empty .ci-text p {
+  font-style: italic;
+  color: rgba(150, 190, 207, .72);
+}
+
+.ci-overlay.is-empty .ci-text p:first-child::first-letter {
+  all: unset;
+}
+
+/* Pie: atajo y botón de volver */
+.ci-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(105, 190, 220, .16);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .45s ease .5s, transform .5s cubic-bezier(.2, .7, .2, 1) .5s;
+}
+
+.species-collection-detail-card.ci-desc-open .ci-foot {
+  opacity: 1;
+  transform: none;
+}
+
+.ci-hint {
+  color: rgba(124, 174, 194, .62);
+  font: 500 .62rem/1 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.ci-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid rgba(104, 180, 211, .3);
+  border-radius: 11px;
+  background: linear-gradient(100deg, rgba(0, 105, 180, .14), rgba(2, 15, 24, .8));
+  color: rgba(170, 218, 236, .92);
+  font: 600 .68rem/1 var(--font-ui);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition: color .22s ease, border-color .22s ease, box-shadow .25s ease, background .22s ease;
+}
+
+.ci-back span:first-child {
+  transition: transform .28s cubic-bezier(.2, .8, .25, 1);
+}
+
+.ci-back:hover,
+.ci-back:focus-visible {
+  color: #fff;
+  border-color: rgba(115, 215, 250, .78);
+  background: linear-gradient(100deg, rgba(0, 125, 205, .26), rgba(3, 26, 42, .9));
+  box-shadow: 0 0 14px rgba(0, 145, 220, .24);
+  outline: none;
+}
+
+.ci-back:hover span:first-child,
+.ci-back:focus-visible span:first-child {
+  transform: translateX(-3px);
+}
+
+.ci-back:focus-visible {
+  outline: 2px solid rgba(105, 205, 240, .75);
+  outline-offset: 3px;
+}
+
+@media (hover: none) {
+  .ci-hint {
+    display: none;
+  }
+
+  .ci-foot {
+    justify-content: flex-end;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .ci-toggle {
+    min-height: 46px;
+    font-size: .7rem;
+  }
+
+  .ci-overlay {
+    padding: 18px 14px 12px;
+  }
+
+  .ci-text {
+    padding-left: 17px;
+  }
+
+  .ci-text p {
+    font-size: .9rem;
+    line-height: 1.74;
+  }
+
+  .ci-text p:first-child::first-letter {
+    font-size: 2.8em;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-toggle,
+  .ci-overlay,
+  .ci-overlay::before,
+  .ci-sheet-head,
+  .ci-sheet-head::after,
+  .ci-close,
+  .ci-text p,
+  .ci-foot,
+  .ci-rail i {
+    transition-duration: .01s !important;
+    transition-delay: 0s !important;
+  }
+
+  .ci-bubbles i,
+  .ci-close:hover,
+  .species-collection-detail-card.ci-desc-open .ci-overlay {
+    animation: none !important;
+  }
+
+}
+
+/* ==========================================================================
+   VISTA PREVIA DE LA ESPECIE (responsive) — antes de abrir su ficha
+   Al pulsar una especie: la fila se resalta, las demás se atenúan, el haz de luz
+   viaja hasta la imagen y el punto aparece con el nombre de la especie.
+   ========================================================================== */
+.species-image-marker-label {
+  position: absolute;
+  left: 0;
+  bottom: 22px;
+  display: none;
+  padding: 7px 13px;
+  border: 2px solid rgba(130, 225, 255, .85);
+  border-radius: 999px;
+  background: rgba(2, 18, 30, .94);
+  box-shadow: 0 0 14px rgba(0, 150, 255, .5), inset 0 0 8px rgba(0, 150, 255, .18);
+  color: #eaf9ff;
+  font: 700 .88rem/1.2 var(--font-ui);
+  letter-spacing: .03em;
+  white-space: nowrap;
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+}
+
+.species-image-marker.has-label .species-image-marker-label {
+  display: block;
+  animation: speciesMarkerLabelIn .3s ease-out both;
+}
+
+.species-image-marker.label-below .species-image-marker-label {
+  top: 22px;
+  bottom: auto;
+}
+
+@keyframes speciesMarkerLabelIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.species-collection-detail-list.is-previewing {
+  pointer-events: none;
+}
+
+.species-collection-detail-list.is-previewing .species-list-item:not(.is-previewing) {
+  opacity: .42;
+  transition: opacity .25s ease;
+}
+
+.species-list-item.is-previewing {
+  border-color: rgba(115, 205, 240, .7);
+  background: linear-gradient(100deg, rgba(0, 105, 180, .32), rgba(0, 55, 105, .18));
+  color: #fff;
+  box-shadow: 0 0 16px rgba(0, 150, 230, .4), inset 0 1px 0 rgba(220, 245, 255, .12);
+  animation: speciesRowPick .9s ease-in-out infinite;
+}
+
+.species-list-item.is-previewing .species-list-index {
+  border-color: rgba(112, 226, 255, .9);
+  color: #f0fcff;
+  background: linear-gradient(145deg, rgba(0, 126, 183, .5), rgba(0, 48, 82, .66));
+  box-shadow: 0 0 12px rgba(0, 165, 235, .5), inset 0 0 9px rgba(0, 170, 240, .22);
+}
+
+.species-list-item.is-previewing .species-list-name {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(100, 210, 255, .55);
+}
+
+.species-list-item.is-previewing .species-list-arrow {
+  color: #c9f3ff;
+  text-shadow: 0 0 7px rgba(100, 220, 255, .9);
+}
+
+@keyframes speciesRowPick {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 150, 230, .3), inset 0 1px 0 rgba(220, 245, 255, .12); }
+  50% { box-shadow: 0 0 22px rgba(0, 170, 255, .6), inset 0 1px 0 rgba(220, 245, 255, .16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .species-list-item.is-previewing,
+  .species-image-marker.has-label .species-image-marker-label {
+    animation: none;
+  }
+}
+
+/* La imagen de la colección es pulsable (abre la imagen ampliada): cursor de enlace de la web. */
+.species-collection-detail-media {
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+}

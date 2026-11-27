@@ -1,0 +1,443 @@
+/* Pantallas de zonas: tarjetas automáticas agrupadas por imagen de colección */
+.zone-species-count {
+  margin: 0 0 14px;
+  color: rgba(135, 190, 213, .72);
+  font-weight: 500;
+  font-size: .76rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 248px));
+  justify-content: center;
+  width: 100%;
+}
+
+.species-entry {
+  display: grid;
+  grid-template-columns: minmax(138px, 190px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.species-entry+.species-entry {
+  border-top: 1px solid rgba(111, 174, 202, .17);
+}
+
+.species-entry-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border: 1px solid rgba(106, 185, 220, .22);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0, 117, 180, .24), transparent 63%),
+    linear-gradient(145deg, #061824, #01060c 72%);
+  box-shadow: inset 0 1px 0 rgba(220, 245, 255, .08), 0 7px 16px rgba(0, 0, 0, .34);
+}
+
+.species-entry-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .94;
+  filter: saturate(.84) contrast(1.06);
+  transition: transform .55s ease, filter .4s ease, opacity .4s ease;
+}
+
+.species-entry-media:hover .species-entry-image {
+  transform: scale(1.045);
+  filter: saturate(1) contrast(1.08);
+  opacity: 1;
+}
+
+.species-image-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px;
+  color: rgba(151, 207, 226, .88);
+  text-align: center;
+  text-transform: none;
+  letter-spacing: .08em;
+  font-size: .68rem;
+  line-height: 1.4;
+  background: radial-gradient(circle at 50% 42%, rgba(0, 125, 190, .12), transparent 48%);
+}
+
+.species-image-placeholder svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  fill: none;
+  stroke: rgba(113, 202, 239, .84);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 7px rgba(0, 150, 230, .48));
+}
+
+.species-image-placeholder span {
+  display: block;
+  white-space: nowrap;
+  text-shadow: 0 0 9px rgba(0, 140, 220, .28);
+}
+
+.species-entry-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.species-entry-title {
+  margin: 0;
+  color: #e1f5fc;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-shadow: 0 0 12px rgba(0, 140, 240, .16);
+}
+
+.species-entry-latin {
+  margin: 0;
+  color: rgba(131, 194, 220, .82);
+  font-family: var(--font-display);
+  font-size: .86rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.species-entry-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.species-entry-distribution {
+  margin: 2px 0 0;
+  color: rgba(151, 181, 194, .78);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+
+.species-entry-status {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 4px 8px;
+  border: 1px solid rgba(85, 175, 211, .2);
+  border-radius: 999px;
+  color: rgba(159, 211, 231, .82);
+  font-weight: 500;
+  font-size: .65rem;
+  letter-spacing: .04em;
+}
+
+.species-entry-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  margin-top: 3px;
+  padding: 7px 0 0;
+  color: #8bdcff;
+  font-weight: 600;
+  font-size: .73rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s ease, text-shadow .2s ease;
+}
+
+.species-entry-link:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(80, 195, 255, .75);
+}
+
+.species-empty {
+  padding: 22px 20px;
+  border: 1px solid rgba(116, 177, 203, .16);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(3, 14, 23, .76), rgba(1, 5, 10, .9));
+  color: rgba(150, 190, 207, .78);
+  line-height: 1.65;
+}
+
+.species-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 8px 12px;
+  border: 1px solid rgba(104, 180, 211, .24);
+  border-radius: 11px;
+  background: rgba(2, 15, 24, .76);
+  color: rgba(160, 213, 233, .88);
+  font: 600 .72rem/1 var(--font-ui);
+  letter-spacing: .08em;
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition: border-color .22s, box-shadow .22s, color .22s, background .22s;
+}
+
+.species-back-button:hover {
+  color: #fff;
+  border-color: rgba(102, 220, 255, .62);
+  background: rgba(5, 35, 52, .9);
+  box-shadow: 0 0 14px rgba(0, 140, 220, .2);
+}
+
+.zone-species-count {
+  margin-bottom: 10px;
+}
+
+.species-grid {
+  margin-top: 12px;
+  gap: 14px;
+}
+
+.species-back-button {
+  margin-bottom: 15px;
+}
+
+/* ================================================================
+   TARJETAS DE COLECCIÓN — desplegable flotante sin alterar la cuadrícula
+   Todas las tarjetas conservan dimensiones idénticas; la lista se superpone.
+   ================================================================ */
+.species-grid {
+  align-items: stretch;
+  grid-auto-rows: 232px;
+}
+
+/* ================================================================
+   TIPO DE VISTA de la pantalla de zona (data-density en #zoneSpeciesGrid)
+   comfortable = tarjetas grandes (por defecto) · compact · list
+   ================================================================ */
+.zone-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 10px;
+}
+
+.zone-toolbar .zone-species-count {
+  margin: 0;
+}
+
+.zone-density {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(138, 174, 192, .28);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(0, 5, 10, .88), rgba(3, 13, 21, .94));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8), 0 1px 0 rgba(220, 240, 250, .045);
+}
+
+.zone-density button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(135, 165, 180, .82);
+  cursor: url('../public/cursor/cursor_hover.cur'), pointer;
+  transition: color .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.zone-density button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zone-density button:hover {
+  color: #f0fbff;
+}
+
+.zone-density button[aria-pressed="true"] {
+  color: #e2f5fc;
+  border-color: rgba(177, 213, 229, .43);
+  background: linear-gradient(180deg, rgba(34, 83, 108, .62), rgba(6, 30, 46, .84));
+  box-shadow: 0 0 9px rgba(0, 130, 205, .17), inset 0 1px 0 rgba(225, 245, 255, .14);
+  cursor: url('../public/cursor/cursor.cur'), auto;
+}
+
+.zone-density button svg {
+  filter: drop-shadow(0 0 4px rgba(102, 220, 255, .25));
+}
+
+.zone-density button:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .85);
+  outline-offset: 1px;
+}
+
+/* ---------- Compacta: más tarjetas por fila ---------- */
+.species-grid[data-density="compact"] {
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  grid-auto-rows: 184px;
+  justify-content: stretch;
+  gap: 10px;
+}
+
+.species-grid[data-density="compact"] .species-collection-card {
+  max-width: none;
+  height: 184px;
+  min-height: 184px;
+  margin: 0;
+  border-radius: 16px;
+}
+
+.species-grid[data-density="compact"] .species-collection-card .species-collection-visual,
+.species-grid[data-density="compact"] .species-collection-card .species-collection-visual[role="button"] {
+  flex: 1 1 auto;
+  width: calc(100% - 10px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 5px 5px 4px;
+  padding: 2px;
+  border-radius: 11px;
+}
+
+.species-grid[data-density="compact"] .species-collection-body {
+  padding: 0 8px;
+}
+
+.species-grid[data-density="compact"] .species-collection-heading {
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  min-height: 34px;
+  padding: 5px 8px;
+  border-radius: 0 0 14px 14px;
+}
+
+.species-grid[data-density="compact"] .species-collection-heading strong {
+  font-size: .56rem;
+  letter-spacing: .08em;
+}
+
+.species-grid[data-density="compact"] .species-collection-heading .species-collection-count {
+  display: none;
+}
+
+/* El desplegable es algo más ancho que la tarjeta para que los nombres respiren. */
+.species-grid[data-density="compact"] .species-collection-list {
+  left: -14px;
+  right: -14px;
+}
+
+/* ---------- Lista: una colección por fila ---------- */
+.species-grid[data-density="list"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 92px;
+  justify-content: stretch;
+  gap: 10px;
+}
+
+.species-grid[data-density="list"] .species-collection-card {
+  flex-direction: row;
+  align-items: center;
+  max-width: none;
+  height: 92px;
+  min-height: 92px;
+  margin: 0;
+  border-radius: 18px;
+}
+
+.species-grid[data-density="list"] .species-collection-card .species-collection-visual,
+.species-grid[data-density="list"] .species-collection-card .species-collection-visual[role="button"] {
+  flex: 0 0 96px;
+  width: 96px;
+  height: calc(100% - 14px);
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 7px;
+  padding: 2px;
+  border-radius: 12px;
+}
+
+/* El cuerpo deja de ser el ancla del desplegable: así este ocupa todo el ancho de la fila. */
+.species-grid[data-density="list"] .species-collection-body {
+  position: static;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px 0 2px;
+}
+
+.species-grid[data-density="list"] .species-collection-heading {
+  width: 100%;
+  margin: 0;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid rgba(110, 190, 220, .24);
+  border-radius: 14px;
+}
+
+.species-grid[data-density="list"] .species-collection-heading strong {
+  font-size: .72rem;
+  letter-spacing: .12em;
+}
+
+@media (max-width: 420px) {
+  .species-grid[data-density="list"] {
+    grid-auto-rows: 84px;
+  }
+
+  .species-grid[data-density="list"] .species-collection-card {
+    height: 84px;
+    min-height: 84px;
+  }
+
+  .species-grid[data-density="list"] .species-collection-card .species-collection-visual,
+  .species-grid[data-density="list"] .species-collection-card .species-collection-visual[role="button"] {
+    flex-basis: 78px;
+    width: 78px;
+  }
+
+  .species-grid[data-density="list"] .species-collection-heading .species-collection-count {
+    display: none;
+  }
+}
+
+/* ---------- Tarjetas grandes: 4 por fila (5 en pantallas anchas) ---------- */
+@media (min-width: 769px) {
+  /* La vista de zona se ensancha para que quepan 5 columnas en monitores grandes. */
+  .zone-view {
+    max-width: 1240px;
+  }
+
+  .species-grid[data-density="comfortable"] {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    justify-content: stretch;
+  }
+
+  .species-grid[data-density="comfortable"] .species-collection-card {
+    max-width: none;
+  }
+}

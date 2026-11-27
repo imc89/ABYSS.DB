@@ -1,0 +1,247 @@
+/* Dentro del stageBody se usa cursor.cur por defecto, excepto en botones o enlaces interactivos */
+.stage-body {
+  cursor: url('../public/cursor/cursor.cur'), auto;
+}
+
+.stage {
+  --neon: 0, 140, 240;
+  --neon-bright: 80, 195, 255;
+  --mx: 50%;
+  --my: 50%;
+  position: fixed;
+  top: calc(var(--stage-top) + env(safe-area-inset-top, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: calc(var(--stage-left) + env(safe-area-inset-left, 0px));
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background:
+    radial-gradient(460px circle at var(--mx) var(--my), rgba(70, 150, 190, .07), transparent 70%),
+    linear-gradient(180deg, rgba(2, 8, 13, .76), rgba(0, 3, 7, .88));
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, .88),
+    0 2px 0 rgba(245, 250, 253, .1),
+    inset 0 1px 0 rgba(245, 250, 253, .13),
+    inset 0 24px 44px rgba(0, 0, 0, .55),
+    inset 0 -2px 16px rgba(var(--neon), .07);
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    left .45s cubic-bezier(.3, .8, .2, 1),
+    opacity .88s cubic-bezier(.22, .68, .25, 1),
+    transform .88s cubic-bezier(.22, .68, .25, 1),
+    visibility 0s;
+}
+
+.stage.is-dismissing {
+  opacity: .78;
+  transform: translate3d(0, -2px, 0) scale(1.006);
+  will-change: opacity, transform;
+}
+
+.stage.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -9px, 0) scale(.988);
+  will-change: auto;
+  transition:
+    left .45s cubic-bezier(.3, .8, .2, 1),
+    opacity .88s cubic-bezier(.22, .68, .25, 1),
+    transform .88s cubic-bezier(.22, .68, .25, 1),
+    visibility 0s linear .88s;
+}
+
+/* Burbujas bioluminiscentes: canvas de pantalla completa para cruzar el header con coste de dibujo limitado. */
+#waterDissolveCanvas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 120;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  contain: strict;
+  border-radius: 0;
+  transform: translateZ(0);
+  transition: opacity .12s ease-out;
+}
+
+#waterDissolveCanvas.is-active {
+  opacity: 1;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: .85;
+  background:
+    radial-gradient(circle at 17px 17px, #e3f0f6 0 1.2px, #7f97a4 1.7px 3px, #000 3.5px 4.2px, transparent 4.7px),
+    radial-gradient(circle at calc(100% - 17px) 17px, #e3f0f6 0 1.2px, #7f97a4 1.7px 3px, #000 3.5px 4.2px, transparent 4.7px),
+    radial-gradient(circle at 17px calc(100% - 17px), #e3f0f6 0 1.2px, #7f97a4 1.7px 3px, #000 3.5px 4.2px, transparent 4.7px),
+    radial-gradient(circle at calc(100% - 17px) calc(100% - 17px), #e3f0f6 0 1.2px, #7f97a4 1.7px 3px, #000 3.5px 4.2px, transparent 4.7px);
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(150px circle at var(--mx) var(--my), rgba(255, 255, 255, .95), rgba(200, 225, 238, .55) 12%, rgba(130, 160, 178, .15) 35%, transparent 60%),
+    linear-gradient(145deg, rgba(244, 250, 253, .55) 0%, rgba(120, 145, 162, .28) 16%, rgba(226, 238, 245, .42) 34%, rgba(64, 86, 102, .3) 57%, rgba(220, 234, 242, .46) 79%, rgba(104, 128, 146, .34) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.stage-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: inherit;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 165, 185, .4) transparent;
+}
+
+.stage-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.stage-body::-webkit-scrollbar-thumb {
+  background: rgba(120, 165, 185, .35);
+  border-radius: 8px;
+}
+
+/* Vistas correctamente centradas con ancho fluido para evitar espacios excesivos */
+.view {
+  display: none;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.view.active {
+  display: block;
+  animation: viewIn .55s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.v-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: .76rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #6aa9c7;
+}
+
+.v-kicker svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(var(--neon-bright), .8));
+}
+
+.v-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+  line-height: 1.15;
+  color: #e8f7fd;
+  text-shadow: 0 0 22px rgba(var(--neon), .45), 0 2px 3px rgba(0, 0, 0, .8);
+}
+
+.v-title::after {
+  content: "";
+  display: block;
+  width: min(240px, 50%);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(var(--neon-bright), .9), rgba(var(--neon), .15), transparent);
+  box-shadow: 0 0 10px rgba(var(--neon), .6);
+  margin-top: 10px;
+}
+
+.v-lead {
+  margin: 0 0 26px;
+  max-width: 64ch;
+  font-size: clamp(.98rem, 1.2vw, 1.1rem);
+  color: #a7c3ce;
+}
+
+.v-sub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #7fb4cc;
+}
+
+.v-sub::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(170, 205, 222, .3), transparent);
+}
+
+.stage-body:focus-visible {
+  outline: 2px solid rgba(var(--neon-bright), .7);
+  outline-offset: -6px;
+}
+
+/* ================================================================
+   OPTIMIZACION DE ESPACIO — contenido del panel central
+   Reduce el margen interior sin alterar el diseño de las tarjetas.
+   ================================================================ */
+.stage-body {
+  padding: clamp(15px, 1.9vw, 25px) clamp(14px, 2vw, 27px) 24px;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+}
+
+.view {
+  max-width: 980px;
+}
+
+.v-kicker {
+  margin-bottom: 8px;
+}
+
+.v-title {
+  margin-bottom: 10px;
+}
+
+.v-lead {
+  margin-bottom: 19px;
+  line-height: 1.66;
+}
+
+.v-sub {
+  margin: 28px 0 12px;
+}

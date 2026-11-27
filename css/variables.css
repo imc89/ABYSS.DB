@@ -1,0 +1,13 @@
+/* Variables globales: paleta del mar, tipografías y dimensiones de la ventana central (stage) */
+:root {
+  color-scheme: dark;
+  --sea-top: #02080e;
+  --sea-mid: #01050a;
+  --sea-deep: #000205;
+  --sea-black: #000102;
+  --dust: 150, 215, 255;
+  --font-display: 'Lora', Georgia, "Times New Roman", serif;
+  --font-ui: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --stage-top: 76px;
+  --stage-left: 260px;
+}
