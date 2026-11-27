@@ -5,11 +5,13 @@
   var menu=document.getElementById('mainMenu');
   var openBtn=document.getElementById('openMenuBtn');
   var waterPulse={startedAt:null,interval:3.75,duration:1.62,liveWaves:[],cx:0,cy:0};
-  var W=0,H=0,dpr=1,parts=[],N=0,bioLights=[];
-  var RADIUS=195;
+  var W=0,H=0,docH=0,dpr=1,parts=[],N=0,bioLights=[];
+  var RADIUS=195,RADIUS_SQ=RADIUS*RADIUS;
   var mouse={x:-999,y:-999,tx:-999,ty:-999,a:0,ta:0};
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t0=performance.now();
+  var cachedMenuRect=null,cachedOpenBtnRect=null;
+  var frameRaf=0,spotRaf=0;
 
   function smooth(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
 
@@ -153,6 +155,9 @@
   function size(){
     dpr=Math.min(window.devicePixelRatio||1,2);
     W=window.innerWidth;H=window.innerHeight;
+    docH=Math.max(document.documentElement.scrollHeight,H);
+    cachedMenuRect=null;
+    cachedOpenBtnRect=null;
     cv.width=W*dpr;cv.height=H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     var n=Math.round(Math.min(260,Math.max(110,W*H/6500)));
@@ -178,8 +183,7 @@
   }
 
   function darkness(yView){
-    var doc=Math.max(document.documentElement.scrollHeight,H);
-    var f=(window.scrollY+yView)/doc;
+    var f=(window.scrollY+yView)/(docH||H||1);
     return smooth(.28,.62,f);
   }
 
@@ -212,7 +216,7 @@
     var elapsed=nowSec-waterPulse.startedAt;
     if(elapsed<0) return;
 
-    var rect=openBtn.getBoundingClientRect();
+    var rect=cachedOpenBtnRect||(cachedOpenBtnRect=openBtn.getBoundingClientRect());
     var cx=rect.left+rect.width*.5;
     var cy=rect.top+rect.height*.5;
     var phase=elapsed%waterPulse.interval;
@@ -318,7 +322,7 @@
 
   function updateMenuLighting(){
     if(!menuWrap || menuWrap.classList.contains('hidden')) return;
-    var rect = menu.getBoundingClientRect();
+    var rect = cachedMenuRect || (cachedMenuRect = menu.getBoundingClientRect());
     var cx = rect.left + rect.width * 0.5;
     var cy = rect.top + rect.height * 0.5;
 
@@ -344,7 +348,9 @@
   }
 
   function frame(now){
+    if(document.hidden){ frameRaf=0; return; }
     var t=(now-t0)/1000;
+    docH=Math.max(document.documentElement.scrollHeight,H);
     ctx.clearRect(0,0,W,H);
 
     mouse.x+=(mouse.tx-mouse.x)*.16;
@@ -377,6 +383,8 @@
     drawBioluminescence(t);
 
     var m=reduce?0:1;
+    var hasWaves=waterPulse.liveWaves.length>0;
+    var hasMouse=mouse.a>.01;
     for(var i=0;i<parts.length;i++){
       var p=parts[i];
       p.x+=(p.vx+Math.sin(t*p.sp+p.ph)*.08)*m;
@@ -389,17 +397,22 @@
       var dk2=darkness(p.y);
       var ambient=.28*(1-dk2);
 
-      var refracted=refractParticleByWater(p.x,p.y);
-      var drawX=refracted.x,drawY=refracted.y;
-      var dx=drawX-mouse.x,dy=drawY-mouse.y;
-      var d=Math.sqrt(dx*dx+dy*dy);
+      var drawX=p.x,drawY=p.y;
+      if(hasWaves){
+        var refracted=refractParticleByWater(p.x,p.y);
+        drawX=refracted.x;drawY=refracted.y;
+      }
       var lit=0;
       var litScale=1;
-      
-      if(d<RADIUS){
-        var q=1-d/RADIUS;
-        lit=Math.pow(q, 1.55)*mouse.a*1.65;
-        litScale=1+q*0.45;
+      if(hasMouse){
+        var dx=drawX-mouse.x,dy=drawY-mouse.y;
+        var dSq=dx*dx+dy*dy;
+        if(dSq<RADIUS_SQ){
+          var d=Math.sqrt(dSq);
+          var q=1-d/RADIUS;
+          lit=Math.pow(q, 1.55)*mouse.a*1.65;
+          litScale=1+q*0.45;
+        }
       }
       
       var tw=.75+.25*Math.sin(t*1.4+p.tw);
@@ -438,13 +451,14 @@
         ctx.restore();
       }
     }
-    requestAnimationFrame(frame);
+    frameRaf=requestAnimationFrame(frame);
   }
 
   var hideBtn=document.getElementById('hideMenuBtn');
   var menuBackdrop=document.getElementById('menuBackdrop');
 
   hideBtn.addEventListener('click',function(){
+    cachedMenuRect=null;cachedOpenBtnRect=null;
     menuWrap.classList.add('hidden');
     openBtn.classList.add('visible');
     if(menuBackdrop) menuBackdrop.classList.remove('is-active');
@@ -452,6 +466,7 @@
   });
 
   openBtn.addEventListener('click',function(){
+    cachedMenuRect=null;cachedOpenBtnRect=null;
     openBtn.classList.remove('visible');
     waterPulse.startedAt=null;
     menuWrap.classList.remove('hidden');
@@ -567,6 +582,8 @@
   }
 
   function renderSpotlight(nowMs){
+    if(document.hidden){ spotRaf=0; return; }
+    if(!menuWrap || !menuWrap.classList.contains('hidden')){
     var mW=menu.clientWidth;
     var mH=menu.clientHeight;
     if(mW>0&&mH>0){
@@ -697,7 +714,8 @@
         sCtx.restore();
       }
     }
-    requestAnimationFrame(renderSpotlight);
+    }
+    spotRaf=requestAnimationFrame(renderSpotlight);
   }
 
   function track(){
@@ -755,6 +773,7 @@
   });
 
   parent.addEventListener('click',function(){
+    cachedMenuRect=null;
     var open=!group.classList.contains('open');
     group.classList.toggle('open',open);
     if(menuWrap) menuWrap.classList.toggle('has-zones-open',open);
@@ -771,10 +790,16 @@
     });
   });
 
-  window.addEventListener('resize',function(){syncSpotlight(false)});
+  window.addEventListener('resize',function(){cachedMenuRect=null;cachedOpenBtnRect=null;syncSpotlight(false)});
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden){
+      if(!spotRaf) spotRaf=requestAnimationFrame(renderSpotlight);
+      if(!frameRaf) frameRaf=requestAnimationFrame(frame);
+    }
+  });
   syncSpotlight(false);
-  requestAnimationFrame(renderSpotlight);
+  spotRaf=requestAnimationFrame(renderSpotlight);
 
   size();
-  requestAnimationFrame(frame);
+  frameRaf=requestAnimationFrame(frame);
 })();
