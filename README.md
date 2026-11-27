@@ -3,6 +3,10 @@
   <h1>ABYSS.DB — Fondo Abisal</h1>
   <p><strong>Enciclopedia visual interactiva dedicada a la vida en las profundidades oceánicas</strong></p>
   <p>
+    <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Español-0284c7?style=for-the-badge" alt="Español"></a>
+    <a href="README.en.md"><img src="https://img.shields.io/badge/Language-English-1e293b?style=for-the-badge" alt="English"></a>
+  </p>
+  <p>
     <a href="https://imc89.github.io/ABYSS.DB/">Explorar la web en vivo</a> ·
     <a href="#características">Características</a> ·
     <a href="#zonas-de-profundidad">Zonas de profundidad</a> ·
