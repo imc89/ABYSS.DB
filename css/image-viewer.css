@@ -212,7 +212,7 @@
 }
 
 .iv.is-settled .iv-frame {
-  animation: neon 8s ease-in-out infinite;
+  animation: neon 14s ease-in-out infinite;
 }
 
 .iv-frame.is-zoomed {

@@ -34,6 +34,7 @@ body {
   height: 100%;
   display: block;
   pointer-events: none;
+  contain: strict;
   z-index: 0;
 }
 

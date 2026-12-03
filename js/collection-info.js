@@ -33,49 +33,21 @@
     return Array.isArray(raw) ? raw : String(raw).split(/\n{2,}/);
   };
 
-  /* ---------- Efecto de letras (scramble) ---------- */
-
-  const GLYPHS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/=';
-  const KEEP = /[\s.,;:!?¡¿—–\-«»“”"'’()]/;
-  const frames = new WeakMap();
+  /* ---------- Efecto de letras: se reutiliza el de i18n.js ---------- */
 
   const stopScramble = (el) => {
-    const id = frames.get(el);
-    if (id) cancelAnimationFrame(id);
-    frames.delete(el);
+    if (window.abyssScrambleCancel) window.abyssScrambleCancel(el);
   };
 
   const setText = (el, to, animate) => {
     if (!el) return;
     stopScramble(el);
     const from = el.textContent;
-    if (!animate || reduceMotion.matches || !from || from === to) {
-      if (from !== to) el.textContent = to;
-      return;
+    if (animate && window.abyssScramble && !reduceMotion.matches && to) {
+      window.abyssScramble(el, to);
+    } else if (from !== to) {
+      el.textContent = to;
     }
-    const n = to.length;
-    const win = 16;
-    const dur = Math.min(1500, 420 + n * 2.4);
-    const t0 = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / dur);
-      const front = Math.floor(p * (n + win));
-      if (front - win >= n) {
-        el.textContent = to;
-        frames.delete(el);
-        return;
-      }
-      let out = '';
-      for (let i = 0; i < n; i++) {
-        const ch = to[i];
-        if (i < front - win) out += ch;
-        else if (i < front) out += KEEP.test(ch) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        else out += from[i] !== undefined ? from[i] : '';
-      }
-      el.textContent = out;
-      frames.set(el, requestAnimationFrame(step));
-    };
-    frames.set(el, requestAnimationFrame(step));
   };
 
   /* ---------- Utilidades ---------- */
@@ -254,9 +226,9 @@
     requestAnimationFrame(scan);
   };
 
-  const relabel = () => {
+  const relabel = (animate) => {
     host.querySelectorAll('.ci-card').forEach((card) => {
-      fill(card, collections[card.dataset.ciKey] || null, true);
+      fill(card, collections[card.dataset.ciKey] || null, animate);
     });
   };
 
@@ -274,7 +246,13 @@
   new MutationObserver((records) => {
     if (records.some((r) => !(r.target.closest && r.target.closest('.ci-overlay, .ci-block')))) schedule();
   }).observe(host, { childList: true, subtree: true });
-  new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  /* app.js vuelve a pintar la ficha de colección al cambiar de idioma (replaceChildren), así que
+     la tarjeta nueva aún no tiene su descripción. Se construye aquí mismo, de forma síncrona, y
+     luego se anima: si esperáramos al MutationObserver, el texto ya aparecería sin efecto. */
+  window.addEventListener('abyss:languagechange', (e) => {
+    scan();
+    relabel(!!(e.detail && e.detail.animate));
+  });
   console.info('[collection-info] módulo cargado');
   schedule();
 })();

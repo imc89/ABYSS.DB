@@ -54,7 +54,7 @@ a,
   transform: translateX(-50%);
   object-fit: contain;
   background: linear-gradient(180deg, rgba(3, 17, 29, .88), rgba(1, 6, 12, .94));
-  animation: menuLogoBlueGlow 7s ease-in-out infinite alternate;
+  animation: menuLogoBlueGlow 12s ease-in-out infinite alternate;
   pointer-events: auto;
   cursor: url('../public/cursor/cursor_hover.cur'), pointer;
   transition:
@@ -145,8 +145,7 @@ a,
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  transition: opacity .18s ease, filter .18s ease;
-  filter: blur(.12px);
+  transition: opacity .18s ease;
 }
 
 .menu-top {

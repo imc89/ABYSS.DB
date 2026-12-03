@@ -17,7 +17,6 @@
     0 0 9px rgba(0, 110, 205, .12),
     inset 0 1px 0 rgba(220, 246, 255, .12),
     inset 0 -18px 26px rgba(0, 0, 0, .28);
-  animation: speciesCollectionGlow 7s ease-in-out infinite alternate;
   transition: transform .34s cubic-bezier(.2, .75, .25, 1), filter .34s ease;
 }
 
@@ -102,7 +101,7 @@
     0 0 7px rgba(0, 123, 255, .24),
     inset 0 0 7px rgba(0, 247, 255, .13),
     0 3px 10px rgba(0, 0, 0, .48);
-  animation: menuLogoBlueGlow 7s ease-in-out infinite alternate;
+  animation: menuLogoBlueGlow 12s ease-in-out infinite alternate;
   transition: transform .38s cubic-bezier(.2, .75, .25, 1), filter .38s ease;
 }
 
@@ -372,7 +371,7 @@
     0 0 8px rgba(0, 123, 255, .2),
     inset 0 0 10px rgba(0, 170, 255, .11),
     0 8px 22px rgba(0, 0, 0, .4);
-  animation: menuLogoBlueGlow 7s ease-in-out infinite alternate;
+  animation: menuLogoBlueGlow 12s ease-in-out infinite alternate;
 }
 
 .species-collection-detail-media img {
@@ -677,8 +676,6 @@
   flex-direction: column;
   overflow-x: hidden;
   overflow-y: auto;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   visibility: hidden;
   pointer-events: none;
   transform-origin: top center;
@@ -701,6 +698,8 @@
 .species-collection-card.is-list-open .species-collection-list {
   visibility: visible;
   pointer-events: auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .species-collection-list::-webkit-scrollbar {
@@ -932,7 +931,7 @@ html[lang="en"] .species-collection-card.is-list-open .species-collection-headin
 
 .species-image-marker.is-visible::before {
   transform: translate(-50%, -50%) scale(1);
-  animation: speciesMarkerBreath 2.4s ease-in-out infinite;
+  animation: speciesMarkerBreath 4s ease-in-out infinite;
 }
 
 /* Ondas */
@@ -1328,7 +1327,7 @@ html[lang="en"] .species-collection-card.is-list-open .species-collection-headin
 
 @media (prefers-reduced-motion: reduce) {
   .species-collection-card.sc-reveal {
-    animation: speciesCollectionGlow 7s ease-in-out infinite alternate;
+    animation: speciesCollectionGlow 12s ease-in-out infinite alternate;
   }
 
   .species-collection-list,
@@ -1504,8 +1503,6 @@ html[lang="en"] .species-collection-card.is-list-open .species-collection-headin
     radial-gradient(520px circle at 12% -6%, rgba(0, 140, 220, .24), transparent 62%),
     radial-gradient(420px circle at 100% 108%, rgba(0, 85, 150, .2), transparent 66%),
     linear-gradient(180deg, rgba(2, 10, 17, .975), rgba(1, 4, 9, .99));
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   box-shadow: inset 0 0 30px rgba(var(--neon), .14), inset 0 1px 0 rgba(220, 246, 255, .1);
   opacity: 0;
   visibility: hidden;
@@ -1520,7 +1517,7 @@ html[lang="en"] .species-collection-card.is-list-open .species-collection-headin
   pointer-events: auto;
   transform: none;
   transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .3, 1), visibility 0s;
-  animation: neon 8s ease-in-out .6s infinite;
+  animation: neon 14s ease-in-out .6s infinite;
 }
 
 /* Esquinas de visor que se abren al aparecer */

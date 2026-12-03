@@ -396,7 +396,7 @@
   --c: rgba(var(--neon-bright), .85);
   display: grid;
   place-items: center;
-  animation: neon 8s ease-in-out infinite;
+  animation: neon 14s ease-in-out infinite;
 }
 
 /* Foco de luz que sigue al cursor */

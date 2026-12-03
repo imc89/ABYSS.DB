@@ -96,6 +96,7 @@
   }
 
   window.abyssScramble = scrambleText;
+  window.abyssScrambleCancel = function (element) { active.delete(element); };
 
   function applyAttr(attr, target) {
     var words = dictionaries.languages[currentLanguage];

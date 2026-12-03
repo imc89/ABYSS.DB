@@ -102,7 +102,7 @@
     // La superficie completa genera burbujas, pero ahora todas obedecen a la
     // flotabilidad: ascienden. Un grupo estalla en mitad del recorrido y otro
     // continúa hasta atravesar el borde superior.
-    var targetCount = Math.max(300, Math.min(980, Math.round(area / 1320)));
+    var targetCount = Math.max(200, Math.min(600, Math.round(area / 1800)));
     var spacing = Math.sqrt(area / targetCount);
     var columns = Math.max(1, Math.ceil(rect.width / spacing));
     var rows = Math.max(1, Math.ceil(rect.height / spacing));
@@ -284,6 +284,9 @@
       } else {
         ctx.clearRect(0, 0, width, height);
         dissolveCanvas.classList.remove('is-active');
+        dissolveCanvas.width = 1;
+        dissolveCanvas.height = 1;
+        dissolveParticles.length = 0;
         dissolveFrame = 0;
       }
     }
@@ -708,6 +711,11 @@
   }
 
   /* Distribución larga: el texto desplaza dentro de su casilla y un icono avisa de que hay más. */
+  var scrollHintObservers = [];
+  function clearScrollHintObservers() {
+    for (var i = 0; i < scrollHintObservers.length; i++) scrollHintObservers[i].disconnect();
+    scrollHintObservers.length = 0;
+  }
   function bindScrollHint(item, lang) {
     var box = item && item.querySelector('strong');
     if (!box) return;
@@ -730,7 +738,11 @@
       else { box.removeAttribute('tabindex'); box.removeAttribute('aria-label'); }
     }
     box.addEventListener('scroll', update, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(update).observe(box);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(update);
+      ro.observe(box);
+      scrollHintObservers.push(ro);
+    }
     requestAnimationFrame(update);
   }
 
@@ -986,7 +998,7 @@
 
     function resize() {
       if (!canvas) return;
-      D = Math.min(2, window.devicePixelRatio || 1);
+      D = Math.min(1.5, window.devicePixelRatio || 1);
       canvas.width = Math.max(1, Math.round(window.innerWidth * D));
       canvas.height = Math.max(1, Math.round(window.innerHeight * D));
     }
@@ -1116,10 +1128,16 @@
     function frame() {
       raf = 0;
       var u = now();
+      if (canvas.width <= 1 && beams.length) resize();
       ctx.setTransform(D, 0, 0, D, 0, 0);
       ctx.clearRect(0, 0, canvas.width / D, canvas.height / D);
       beams = beams.filter(function (b) { return drawBeam(b, u) });
-      if (beams.length) raf = requestAnimationFrame(frame);
+      if (beams.length) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        canvas.width = 1;
+        canvas.height = 1;
+      }
     }
 
     function cancel(b) {
@@ -1713,6 +1731,7 @@
       onPrev: function () { goSpecies(-1) },
       onNext: function () { goSpecies(1) }
     });
+    clearScrollHintObservers();
     detailContent.replaceChildren();
     var card = document.createElement('article'); card.className = 'species-detail-card';
     var media = document.createElement('div'); media.className = 'species-detail-media';
@@ -1855,7 +1874,7 @@
     zoneKicker.textContent = tx('uiDepthZone');
     zoneTitle.textContent = words[config.labelKey] || key;
     zoneDescription.textContent = words[config.descriptionKey] || '';
-zoneCount.textContent = tx(matching.length === 1 ? 'uiRegisteredOne' : 'uiRegisteredMany', { n: matching.length });
+    zoneCount.textContent = tx(matching.length === 1 ? 'uiRegisteredOne' : 'uiRegisteredMany', { n: matching.length });
 
     zoneGrid.replaceChildren();
     if (!matching.length) {

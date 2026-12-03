@@ -33,7 +33,7 @@
   background:
     radial-gradient(130% 120% at 0% 0%, rgba(0, 120, 200, .2), transparent 62%),
     linear-gradient(180deg, rgba(2, 10, 16, .92), rgba(1, 5, 9, .96));
-  animation: neon 9s ease-in-out infinite;
+  animation: neon 14s ease-in-out infinite;
 }
 
 .info-ribbon-item:nth-child(2) {
@@ -475,7 +475,7 @@
   background:
     radial-gradient(90% 120% at 100% 0%, rgba(0, 125, 205, .2), transparent 60%),
     linear-gradient(180deg, rgba(2, 10, 16, .94), rgba(1, 5, 9, .97));
-  animation: neon 9s ease-in-out infinite;
+  animation: neon 14s ease-in-out infinite;
   overflow: hidden;
   --curio-dur: 11s;
   --dir: 1;
@@ -824,7 +824,7 @@
   background:
     radial-gradient(100% 120% at 0% 0%, rgba(0, 120, 200, .16), transparent 58%),
     linear-gradient(180deg, rgba(2, 10, 16, .94), rgba(1, 5, 9, .97));
-  animation: neon 9s ease-in-out infinite;
+  animation: neon 14s ease-in-out infinite;
 }
 
 .about-photo-frame {

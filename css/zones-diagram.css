@@ -108,6 +108,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-160px);
   }
@@ -117,6 +118,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-200px);
   }
@@ -133,6 +135,7 @@
     opacity: .55;
     transform: skewX(-2deg);
   }
+
   to {
     opacity: 1;
     transform: skewX(2deg);
@@ -195,52 +198,70 @@
 }
 
 @keyframes zdSun {
-  0%,5% {
+
+  0%,
+  5% {
     opacity: 0;
     transform: translate(-120px, 22px);
   }
+
   14% {
     opacity: 1;
   }
+
   16.25% {
     transform: translate(46px, -2px);
   }
+
   27.5% {
     transform: translate(210px, -10px);
   }
+
   38.75% {
     transform: translate(375px, -2px);
   }
+
   40% {
     opacity: 1;
   }
-  50%,100% {
+
+  50%,
+  100% {
     opacity: 0;
     transform: translate(540px, 22px);
   }
 }
 
 @keyframes zdMoon {
-  0%,56% {
+
+  0%,
+  56% {
     opacity: 0;
     transform: translate(-120px, 22px);
   }
+
   64% {
     opacity: .95;
   }
+
   66.5% {
     transform: translate(46px, -2px);
   }
+
   77% {
     transform: translate(210px, -10px);
   }
+
   87.5% {
     transform: translate(375px, -2px);
   }
+
   88% {
     opacity: .95;
   }
-  98%,100% {
+
+  98%,
+  100% {
     opacity: 0;
     transform: translate(540px, 22px);
   }
@@ -250,15 +271,19 @@
   0% {
     opacity: .9;
   }
+
   10% {
     opacity: 0;
   }
+
   48% {
     opacity: 0;
   }
+
   58% {
     opacity: .9;
   }
+
   100% {
     opacity: .9;
   }
@@ -268,18 +293,23 @@
   0% {
     opacity: .95;
   }
+
   10% {
     opacity: .05;
   }
+
   14% {
     opacity: 0;
   }
+
   44% {
     opacity: 0;
   }
+
   56% {
     opacity: .95;
   }
+
   100% {
     opacity: .95;
   }
@@ -289,21 +319,27 @@
   0% {
     opacity: 0;
   }
+
   6% {
     opacity: .45;
   }
+
   16% {
     opacity: 0;
   }
+
   38% {
     opacity: 0;
   }
+
   48% {
     opacity: .5;
   }
+
   58% {
     opacity: 0;
   }
+
   100% {
     opacity: 0;
   }
@@ -313,18 +349,23 @@
   0% {
     opacity: 0;
   }
+
   12% {
     opacity: .55;
   }
+
   27.5% {
     opacity: 1;
   }
+
   44% {
     opacity: .55;
   }
+
   54% {
     opacity: 0;
   }
+
   100% {
     opacity: 0;
   }
@@ -332,13 +373,18 @@
 
 /* Sol a la izquierda: la luz baja hacia la derecha; a mediodía cae vertical; sol a la derecha: baja hacia la izquierda */
 @keyframes zdSunRays {
-  0%,5% {
+
+  0%,
+  5% {
     transform: skewX(38deg);
   }
+
   27.5% {
     transform: skewX(0deg);
   }
-  50%,100% {
+
+  50%,
+  100% {
     transform: skewX(-38deg);
   }
 }
@@ -645,6 +691,7 @@
     opacity: .9;
     transform: scale(1);
   }
+
   100% {
     opacity: 0;
     transform: scale(9);
@@ -969,23 +1016,23 @@
   text-shadow: 0 0 16px rgba(var(--zc), .8);
 }
 
-.zd-card.is-active > *:not(.zd-ext) {
+.zd-card.is-active>*:not(.zd-ext) {
   animation: zdRise .5s cubic-bezier(.2, .7, .2, 1) both;
 }
 
-.zd-card.is-active > :nth-child(2) {
+.zd-card.is-active> :nth-child(2) {
   animation-delay: .05s;
 }
 
-.zd-card.is-active > :nth-child(3) {
+.zd-card.is-active> :nth-child(3) {
   animation-delay: .1s;
 }
 
-.zd-card.is-active > :nth-child(4) {
+.zd-card.is-active> :nth-child(4) {
   animation-delay: .15s;
 }
 
-.zd-card.is-active > :nth-child(5) {
+.zd-card.is-active> :nth-child(5) {
   animation-delay: .2s;
 }
 
@@ -994,6 +1041,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -1075,7 +1123,7 @@
   transition-delay: 0s;
 }
 
-.zdive.is-more .zd-card.is-active > :not(.zd-ext) {
+.zdive.is-more .zd-card.is-active> :not(.zd-ext) {
   visibility: hidden;
 }
 
@@ -1368,6 +1416,7 @@
     opacity: 0;
     transform: scaleY(.4);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -1381,6 +1430,7 @@
 }
 
 @container (max-width: 720px) {
+
   /* ---------- Adaptación ---------- */
   .zd-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1422,6 +1472,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .zd-wave,
   .zd-rays,
   .zd-ping,
@@ -1464,7 +1515,7 @@
     transition: none;
   }
 
-  .zd-card.is-active > * {
+  .zd-card.is-active>* {
     animation: none;
   }
 
